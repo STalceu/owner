@@ -295,3 +295,63 @@ folha de contato em `32-sala-quatro-cantos.png`.
   pouca luz chegando nele.
 - A vista D é a mais informativa: parede esquerda inteira de papel, a mancha de sol
   subindo nela, e a janela no quadro. **É nessa parede que falta o vão de passagem.**
+
+## Passagem e escada modeladas (rev. 28 a 31)
+
+O Alceu apontou que faltavam duas coisas que aparecem nos vídeos: a passagem na parede
+esquerda e a escadinha na parede do fundo, que sobe para o banheiro, o estúdio e o quarto.
+
+### De onde saíram os números
+
+Frames achados nos vídeos do levantamento:
+- `2698addb` (0 a 12 s) — a sala vista de dentro da passagem, com a coluna de ladrilho
+  hidráulico à direita e o portãozinho branco de ferro no vão da escada
+- `e794b73f` (0 a 3 s) — **o frame bom**: 3 degraus brancos subindo da sala, a parede
+  bicolor terracota acompanhando a lateral da escada, e no alto do patamar uma porta
+  dando num quarto creme com piso 45×45 na diagonal
+
+A escala saiu da divisão bicolor: no frame da sala ela cai a 445 px do piso num trecho
+de parede de 885 px para 2,75 m, ou seja 1,38 m — bate com os 1,35 m já usados no modelo.
+
+### O que entrou no modelo
+
+| | parede | medida | verga |
+|---|---|---|---|
+| passagem | esquerda, X = 20,00 | 1,60 m (Y de −1,35 a 0,25) | 2,30 m |
+| escada | fundo, Y = −1,90 | 1,40 m (X de 20,90 a 22,30) | 2,45 m |
+
+Escada: **3 degraus de 17 cm**, piso de 28 cm, patamar a **0,51 m**. O último degrau
+atravessa a espessura da parede. Requadro branco (jamba + testeira) nos dois vãos.
+
+⚠️ **Largura, altura e posição dos dois vãos são estimativa minha a partir dos frames.**
+Em qual metade da parede do fundo fica a escada é a que tenho menos certeza.
+
+### Erro de normal que custou três renders
+
+As primeiras versões do "que se vê além" eram **caixas maciças**, com a câmera por dentro.
+Normal apontando para fora, câmera do lado errado: o EEVEE sombreia aquilo chapado e o vão
+vira uma placa branca estourada, sem canto e sem piso. Baixar emissão e luz não resolveu —
+o problema nunca foi exposição.
+
+A correção é montar cada cômodo vizinho como **casca de 5 lajes finas** (fundo, 2 laterais,
+piso e teto), cada uma uma caixa sólida de verdade, com a face vista pelo lado certo.
+Aí o canto aparece, o rodapé ancora o piso e o vão lê como ambiente.
+
+### Luz ganha
+
+| vista | sem os vãos | com os vãos | |
+|---|---|---|---|
+| canto C (fundo + esquerda) | 34,5 | 47,6 | **+38%** |
+| canto D (esquerda + janela) | 49,4 | 56,3 | **+14%** |
+
+Os vãos devolvem mais luz ao canto do fundo do que pintar o teto de branco devolve à sala
+inteira. O canto que parecia caverna era, em boa parte, culpa de uma parede que não existe.
+
+**Revisão viva: 31.**
+
+### Para medir na fita quando ele for à casa
+
+1. Largura e altura do vão da passagem, e a que distância do canto do fundo ele começa
+2. Largura do vão da escada, e de que lado da parede do fundo ele fica
+3. Quantos degraus, e a altura de um espelho
+4. Altura do pé-direito e as duas dimensões do piso da sala (ainda são ±15%)
