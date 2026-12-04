@@ -185,3 +185,81 @@ Não é argumento contra o marrom. É o preço, medido, pra ele decidir sabendo.
 - ⚠ **Ventilador de teto com luminária** — não modelado
 - ⚠ **Guarda-corpo branco / escada** no canto direito — não modelado
 - Piso: porcelanato grande assentado reto (não diagonal)
+
+## Papel de parede SHEIN real + teste do teto (rev. 23 e 24)
+
+O papel que o Alceu vai comprar: SHEIN vinílico autoadesivo, "Estampa de Madeira Marrom",
+cor Café, R$ 20,39. Medido direto da foto do anúncio, na região de sombra (fora do facho
+do estúdio), pra não ler a luz do fotógrafo como cor do produto:
+
+```
+média   #5D463B  rgb(93,70,59)   H 19°  S 37%  V 36%
+escuro  #422E25  rgb(66,46,37)     (percentil 10)
+claro   #7C6050  rgb(124,96,80)    (percentil 90)
+```
+
+Largura da régua: as juntas no anúncio caem a cada 124 px (mediana de 9 vãos); o móvel ao
+lado dá ~360 px pra ~0,80 m, ou seja ~420-450 px/m depois de corrigir perspectiva.
+**Régua ≈ 0,30 m.** Foi esse valor que entrou no material.
+
+Material `SALA_papel_madeira` reconstruído na rev. 23:
+
+```python
+c_esc=(0.054, 0.027, 0.019)   # linear de #422E25
+c_med=(0.109, 0.061, 0.044)   # linear de #5D463B
+c_cla=(0.202, 0.117, 0.080)   # linear de #7C6050
+larg=0.30
+rug_min=0.31, rug_max=0.45    # vinílico = acetinado, não fosco
+var_regua=0.40, bump=0.20
+```
+
+### Custo de render do acetinado (lição que custou uma operação)
+
+A primeira tentativa (`sala-papel-shein-cafe-20`) usou rug_min=0.26 e pediu **dois** renders
+na mesma operação. Estourou os 300 s e não publicou nada. Rugosidade baixa em parede grande
+com `use_raytracing=True` é caríssima no EEVEE. O que funciona:
+
+- rug_min **não abaixo de ~0.31** em superfície de parede inteira
+- `taa_render_samples` 16 (era 24)
+- `shadow_ray_count` 2, `shadow_step_count` 10
+- **um render por operação**
+
+Com isso cada operação fecha em ~190 s, com folga.
+
+### Tabela de brilho, agora com o material real
+
+Luma média da imagem inteira, mesma câmera (CAM_sala), mesma luz, mesmo horário:
+
+| cenário | luma | vs hoje |
+|---|---|---|
+| hoje (terracota + creme) | 90,4 | — |
+| **plano do Alceu: teto marrom + papel SHEIN** | **54,8** | **−39,4%** |
+| mesmo papel, **teto branco** | 71,1 | −21,4% |
+| (teste antigo) madeira clara + teto marrom | 62,1 | −31,3% |
+
+O papel real é mais claro e muito mais vermelho (H 19°) que a madeira escura que eu tinha
+chutado — e mesmo assim a sala fica no mesmo nível de escuridão (54,8 contra 55,6). Motivo:
+o acabamento acetinado do vinílico devolve a luz em reflexo especular, que vai embora da
+sala, em vez de espalhar difusamente pelas paredes. Cor mais clara e brilho maior se anulam.
+
+**O teto continua sendo metade da conta.** Trocar só o teto para branco-gelo devolve 30% da
+luz perdida (54,8 → 71,1), sem mexer em mais nada do plano: as duas paredes de cima seguem
+na tinta marrom-oliva e o resto segue no papel de madeira.
+
+### Renders
+
+- `renders/25-sala-E-papel-real.png` — plano do Alceu, papel real (rev. 23)
+- `renders/26-conferencia-papel.png` — anúncio x render lado a lado
+- `renders/27-sala-F-papel-real-teto-branco.png` — mesmo papel, teto branco (rev. 24)
+- `renders/28-teto-marrom-x-teto-branco.png` — A/B montado
+
+**Revisão viva: 24.** O material do teto salvo na cena é `SALA_tinta_marrom` (o plano do
+Alceu); `SALA_teto_branco` existe na cena e é só trocar o slot pra voltar ao teste.
+
+### Ainda não modelado e que muda essa conta
+
+1. **O vão de passagem na parede esquerda** (aparece na foto do WhatsApp). Muda a área de
+   papel e muda a luz dos dois lados. Falta largura, altura e a que distância do canto.
+2. **Ventilador de teto com luminária**, bem no meio da superfície a pintar.
+3. **Corrimão de ferro branco** no canto direito.
+4. O piso é porcelanato de formato grande assentado reto, não na diagonal.
