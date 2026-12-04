@@ -84,3 +84,49 @@ quente que o terracota dava.
 
 Consequência prática: escolher tinta nessa sala olhando só a amostra na parede leva a
 erro. O chão participa da decisão. Vale testar cada opção aqui antes de comprar lata.
+
+---
+
+## Rodada de 04/12 — planta corrigida + luz (revisões 14 a 20)
+
+### A correção de planta
+O Alceu apontou: **a sala tem uma janela só, ao lado da porta, na mesma parede.**
+Eu tinha lido do vídeo "sala longa com três a quatro janelas" — estava somando a sala
+com a **área entre sala e cozinha**, que é um ambiente separado que eu nem tinha
+catalogado. Conferi no frame `sala_t1.5.jpg` antes de mexer: janela à esquerda, ~30 cm
+de parede, porta. Modelo refeito.
+
+Planta em uso (ainda estimativa, ±15%):
+`4,60 × 3,80 × 2,75 m` · janela 1,50 m a 1,00–2,12 m · porta 0,80 m · divisão de cor a 1,35 m
+
+### Os erros desta rodada, e o que cada um ensinou
+
+| O que quebrou | Causa | Correção |
+|---|---|---|
+| `KeyError: SLA_sol` | Minha limpeza apagava tudo com prefixo `SLA_` — e o sol se chamava `SLA_sol` | Luzes renomeadas `LGT_*`, fora do prefixo que a reconstrução varre |
+| `KeyError: SALA_folha_a` | Apagar os objetos do exterior deixou os materiais órfãos; o save purgou | Helper `mat()` que acha-ou-cria em todo acesso |
+| `SCENE_MANIFEST_INVALID: repete id` | `objeto.copy()` carrega junto o id interno do scene builder | `D.objects.new(nome, src.data)` + limpar custom properties |
+| Render lavado, sem sombra nenhuma | Ambiente demais (mundo 0,95 + 110 W + 55 W + 26 W) afogando o sol | Direcional forte, ambiente moderado |
+| Terracota virando salmão | Superexposição dessaturando sob AgX | Base Color mais fechada + ambiente menor |
+| **Sol não entrava** | A copa da árvore estava **a 1 cm da janela**, 8 esferas na linha do sol | Diagnóstico por raio no próprio script; árvore deslocada |
+| Janela mostrando lajotas de cor chapada | Exterior modelado barato: muro cinza + parede laranja entupindo o vão | Exterior desligado, trocado por **fundo emissivo** |
+| Mancha de sol fora do quadro | Azimute 199° jogava a mancha a 1–2 m da câmera, **abaixo da moldura** | Azimute 225°, altura 28° — mancha atravessa a sala na diagonal |
+
+### O método que funcionou
+Calcular **no script, antes de renderizar**, onde a mancha de sol pousa e comparar com
+os limites da sala. Dois renders economizados logo de cara. O mesmo vale para o raio
+que achou a árvore: o bug era invisível no resultado da operação e invisível na imagem
+— só apareceu quando eu mandei o script responder "o que está na frente do sol".
+
+### Exterior: decisão consciente
+Os 37 objetos do exterior modelado (`SLE_*`) estão **escondidos, não apagados**.
+Eles voltam quando houver medida e orientação solar reais. Enquanto isso, o que a janela
+mostra é um **fundo de luz** — que é como se faz archviz quando não há HDRI, e é o que
+uma janela realmente parece numa foto de interior bem exposta.
+
+### Estado atual (revisão 20)
+- Casca, janela, porta, grade diamante, rodapé, placas de pintura ✓
+- Luz: sol 28°/225° + céu emissivo + duas áreas de preenchimento ✓
+- **Mancha de sol atravessando a sala com o desenho da grade, espelhada no piso** ✓
+- Duas câmeras: `CAM_sala` (da entrada) e `CAM_sala_b` (canto da janela, 24 mm)
+- Créditos gastos até aqui: **zero**

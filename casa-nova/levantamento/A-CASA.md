@@ -1,6 +1,8 @@
 # A casa nº 10 — levantamento completo
 **Fonte:** 13 vídeos + 16 fotos, 04/12/2026
-**Confirmado por Alceu:** 2 quartos · estúdio = o quarto colado no banheiro · piso da sala é bege polido (o vermelho é reflexo do terracota)
+**Confirmado por Alceu:** 2 quartos · estúdio = o quarto colado no banheiro · piso da sala é bege polido
+(o vermelho é reflexo do terracota) · **a sala tem 1 janela só, ao lado da porta; as outras são da
+área entre sala e cozinha**
 
 ---
 
@@ -19,17 +21,30 @@ sobe entre muros com musgo até a casa.
 ## Ambientes
 
 ### SALA — prioridade nº 1 (decisão do Alceu)
-Ambiente **longo**, bem maior do que as primeiras fotos sugeriam.
+**Corrigido pelo Alceu em 04/12:** a sala tem **uma janela só**, a que fica **ao lado da porta,
+na mesma parede**. As outras janelas que aparecem no vídeo são de outro ambiente (ver ÁREA
+ENTRE SALA E COZINHA, abaixo). Minha leitura anterior — "sala longa com três a quatro janelas" —
+estava errada: eu estava somando dois ambientes num só.
+
 - Parede **bicolor**: creme em cima, **terracota** embaixo, divisão a ~1,35 m
 - Rodapé branco ~7 cm
 - **Piso bege polido, muito espelhado** — reflete janelas e paredes inteiras
-- **Três a quatro janelas** de alumínio branco na mesma parede, **grade diamante**, cortina branca
-- **Porta de madeira com vidro fantasia** (textura tipo pedrinha): com sol atrás vira um
-  **vitral laranja-dourado**. É o ponto focal do ambiente.
+- **Uma janela** de alumínio branco, **grade diamante** do lado de fora, cortina branca
+- **Porta de madeira com vidro fantasia** (textura tipo pedrinha), **na mesma parede da janela**,
+  com ~30 cm de parede entre as duas. Com sol atrás vira um **vitral laranja-dourado**.
+  É o ponto focal do ambiente.
 - **Parede de revestimento de pedra/mosaico bege claro** fazendo esquina — parede de destaque
 - **Escada com guarda-corpo de ferro branco**
 - Plafons simples de teto, quadro de disjuntores branco
 - Vista: vegetação densa, árvore de tronco grosso junto à janela, varanda laranja
+
+### ÁREA ENTRE SALA E COZINHA
+Ambiente de passagem que eu não tinha catalogado — o Alceu apontou. É daqui que vêm as
+**outras janelas** que eu li como sendo da sala.
+- Fica **entre a sala e a cozinha**
+- Tem **janela própria** (mesmo caixilho de alumínio branco do resto da casa)
+- Acabamento e medidas: **a confirmar** — ainda não tenho frame bom deste ambiente isolado
+- ⚠️ Falta: quantas janelas, qual parede, se é corredor, copa ou sala de jantar
 
 ### ESTÚDIO/ESCRITÓRIO — o quarto colado no banheiro
 É o quarto que já está modelado em 3D (revisão 7).
@@ -101,3 +116,4 @@ Em bom estado e moderna, destoa do resto.
 - [ ] **Planta baixa**
 - [ ] Referências de pintura/papel de parede que o Alceu quer testar
 - [ ] O vídeo original tem **6min08** — os recortes cobrem só parte dele
+- [ ] **Área entre sala e cozinha:** não tenho frame isolado dela. Precisa de foto/vídeo
