@@ -130,3 +130,58 @@ uma janela realmente parece numa foto de interior bem exposta.
 - **Mancha de sol atravessando a sala com o desenho da grade, espelhada no piso** ✓
 - Duas câmeras: `CAM_sala` (da entrada) e `CAM_sala_b` (canto da janela, 24 mm)
 - Créditos gastos até aqui: **zero**
+
+---
+
+## Teste de pintura do Alceu — tinta marrom-oliva + papel de madeira (rev. 21 e 22)
+
+### O que ele pediu
+Foto do WhatsApp com 3 X verdes: **teto** + **metade de cima de 2 paredes** (a da
+janela/porta e a da direita). Tinta na cor da amostra que ele mandou. **Todo o resto
+em papel de parede de madeira.**
+
+### A cor
+Amostrada da foto dele com PIL, média de 4 regiões da área chapada — bate em todas:
+
+```
+sRGB  #4A422D   rgb(74, 66, 45)   H 43°  S 39%  V 29%
+```
+
+Marrom-oliva escuro. Entrada no Blender em linear `(0.098, 0.077, 0.036)`,
+rugosidade 0.88 (tinta fosca), com ruído fino de reboco.
+
+> A tinta **renderiza mais escura que a amostra** (#232019 na parede, #302a21 no teto).
+> Isso não é erro de cor: é a mesma refletância sob a luz desta sala, que é 2 a 3 pontos
+> mais fraca do que a luz em que a amostra foi fotografada. Comparar pixel de render com
+> pixel de amostra não vale — o que vale é a refletância, e essa está exata.
+
+### Papel de madeira
+Procedural, réguas verticais de 19 cm, com veio esticado na vertical, junta escura entre
+réguas e **tom sorteado por régua** (nenhuma igual à vizinha). Funciona nas duas
+orientações de parede porque a coordenada horizontal é `X + Y`, que varia em qualquer
+uma delas. Dois tons prontos: `SALA_papel_madeira` (escura) e `SALA_papel_madeira_clara`.
+
+### A conta da luz — medida, não opinião
+
+Brilho médio do render, mesma câmera, mesma luz, mesma hora:
+
+| | brilho | vs. hoje |
+|---|---:|---:|
+| Como está hoje (terracota + creme) | 90,4 | — |
+| **A — plano do Alceu:** teto marrom + madeira escura | 55,6 | **−38,5 %** |
+| C — teto marrom + madeira **clara** | 62,1 | −31,3 % |
+| D — teto **branco** + madeira escura | 72,7 | −19,6 % |
+
+**O teto é metade da conta.** Dos 35 pontos de luz que o plano A perde, o teto branco
+devolve 17 sozinho. O tom da madeira devolve 7. A sala tem **uma janela só** — o teto é
+a maior superfície de rebote que ela tem, e pintá-lo escuro desliga esse rebote.
+
+Não é argumento contra o marrom. É o preço, medido, pra ele decidir sabendo.
+
+### O que a foto do WhatsApp corrigiu / acrescentou
+- ✓ Confirma janela e porta na mesma parede
+- ⚠ **Vão de passagem na parede da esquerda** — não está no modelo. Entra luz por ali e
+  some área de papel de parede. Muda os dois lados da conta.
+- ⚠ **Ventilador de teto com luminária** — não modelado
+- ⚠ **Guarda-corpo branco / escada** no canto direito — não modelado
+- Piso: porcelanato grande assentado reto (não diagonal)
