@@ -1,0 +1,103 @@
+# A casa nº 10 — levantamento completo
+**Fonte:** 13 vídeos + 16 fotos, 04/12/2026
+**Confirmado por Alceu:** 2 quartos · estúdio = o quarto colado no banheiro · piso da sala é bege polido (o vermelho é reflexo do terracota)
+
+---
+
+## O que a casa é
+
+Casa de **morro**, em terreno de vários níveis, com vista para a cidade.
+Volume externo: **embasamento de ardósia cinza** até ~1,4 m, **laranja forte** acima,
+**telhado colonial de telha cerâmica com estrutura de madeira aparente** e beiral largo.
+
+Da rua: portão de **madeira maciça** (tábuas largas, veio caramelo/mogno, puxador de ferro
+preto), número **10** em plaqueta azul, interfone preto. Atrás dele uma **escadaria de concreto**
+sobe entre muros com musgo até a casa.
+
+---
+
+## Ambientes
+
+### SALA — prioridade nº 1 (decisão do Alceu)
+Ambiente **longo**, bem maior do que as primeiras fotos sugeriam.
+- Parede **bicolor**: creme em cima, **terracota** embaixo, divisão a ~1,35 m
+- Rodapé branco ~7 cm
+- **Piso bege polido, muito espelhado** — reflete janelas e paredes inteiras
+- **Três a quatro janelas** de alumínio branco na mesma parede, **grade diamante**, cortina branca
+- **Porta de madeira com vidro fantasia** (textura tipo pedrinha): com sol atrás vira um
+  **vitral laranja-dourado**. É o ponto focal do ambiente.
+- **Parede de revestimento de pedra/mosaico bege claro** fazendo esquina — parede de destaque
+- **Escada com guarda-corpo de ferro branco**
+- Plafons simples de teto, quadro de disjuntores branco
+- Vista: vegetação densa, árvore de tronco grosso junto à janela, varanda laranja
+
+### ESTÚDIO/ESCRITÓRIO — o quarto colado no banheiro
+É o quarto que já está modelado em 3D (revisão 7).
+- Paredes creme · piso bege efeito mármore ~45×45 **na diagonal**
+- Janela de alumínio, **grade de barra vertical**, bandô cinza estampado
+- **Vão de ar-condicionado com moldura de madeira aparente**, no alto da parede ✓ já modelado
+- Porta de banheiro em alumínio, vidro marrom texturizado
+- Vista: jardim lateral em declive, **flores vermelhas (ixória)** encostadas na parede
+
+### COZINHA
+Em bom estado e moderna, destoa do resto.
+- **Bancada de granito preto**, cuba inox, torneira de parede
+- **Marcenaria branca com frisos pretos** (gavetões + portas)
+- Azulejo branco + **faixa de pastilha cinza**; pilar revestido de pastilha
+- Piso porcelanato cinza claro
+- Porta de alumínio branco com vidro e grade diamante para fora
+
+### VARANDA / ALPENDRE
+- **Pilares laranja**, embasamento de ardósia
+- **Telhado de madeira aparente** (caibros e ripas) com **lampiões pretos**
+- Guarda-corpo de ferro branco, escada externa de concreto
+- Plantas penduradas
+
+### ÁREA DE SERVIÇO COBERTA
+- Ardósia cinza até ~1,60 m, **laranja** acima, telhado de madeira aparente
+- **Bancada de concreto moldado com duas cubas ovais**, duas torneiras de parede
+- **Armário de alumínio venezianado** sob a bancada
+- Piso de ardósia, mureta de meia altura, mangueira em suporte
+
+### COPA / ÁREA INTERNA DE SERVIÇO
+- Azulejo branco brilhante, piso porcelanato branco ~60×60
+- Porta de alumínio branco com vidro canelado para a área coberta
+- Prateleira de vidro, portãozinho de grade branca
+
+### BANHEIROS (2)
+- **Principal:** box de vidro **verde** com perfil branco, mármore até o teto, **faixa de
+  arabescos em relevo**, bancada de mármore branco com cuba oval, armário branco de 2 portas,
+  espelho grande, basculante de 3 folhas, chuveiro elétrico
+- **Secundário:** mais antigo — cortina de renda, caixa acoplada bege
+
+### TERRENO
+- Três níveis ligados por degraus de concreto e **cerquinha de madeira rústica**
+- Muros altos de concreto com musgo, telhas no topo
+- **Pé de limão carregado**, bananeiras, dracenas vermelhas, espadas-de-são-jorge,
+  ixórias vermelhas em profusão, trepadeiras
+- Terraço de cimento queimado rachado
+- **Vista aberta da cidade** — a casa está no alto
+
+---
+
+## O que isso vale para o projeto
+
+1. **A luz da casa é filtrada por folhagem e tingida de laranja.** Nenhuma janela recebe
+   sol direto limpo: tem árvore, muro ou a parede laranja da varanda no caminho. É isso que
+   vai fazer o render parecer foto.
+2. **O piso bege polido da sala é um espelho.** Qualquer cor que você puser na parede vai
+   voltar pelo chão. Testar pintura sem simular esse reflexo dá resultado errado.
+3. **O terracota da sala é forte e manda no ambiente.** É o primeiro candidato a repintar.
+4. **A cozinha não precisa de obra** — granito preto e marcenaria branca já funcionam.
+5. **A casa tem mais área externa útil do que interna.** A varanda coberta com lampiões e
+   a área de serviço com bancada de concreto são ambientes de verdade.
+
+---
+
+## Ainda pendente
+
+- [ ] **Medidas reais** (FICHA-DE-MEDIDAS.md) — tudo hoje é estimativa de ±15% tirada de vídeo
+- [ ] **Orientação solar** de cada janela (bússola do celular)
+- [ ] **Planta baixa**
+- [ ] Referências de pintura/papel de parede que o Alceu quer testar
+- [ ] O vídeo original tem **6min08** — os recortes cobrem só parte dele
