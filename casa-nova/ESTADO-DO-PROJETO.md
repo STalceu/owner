@@ -263,3 +263,35 @@ Alceu); `SALA_teto_branco` existe na cena e é só trocar o slot pra voltar ao t
 2. **Ventilador de teto com luminária**, bem no meio da superfície a pintar.
 3. **Corrimão de ferro branco** no canto direito.
 4. O piso é porcelanato de formato grande assentado reto, não na diagonal.
+
+## Câmeras dos 4 cantos (rev. 25 a 27)
+
+Faltavam as duas paredes 100% papel. Criadas duas câmeras novas, mesma convenção
+(rotação X em 90°, lente 22 mm, altura 1,45 m, enquadramento por shift_y):
+
+| câmera | posição | rz | o que vê |
+|---|---|---|---|
+| CAM_sala   | (20,55 · −1,60) | −26° | parede da janela/porta + parede direita |
+| CAM_sala_b | (20,60 · +1,40) | 233° | parede direita + parede do fundo |
+| CAM_sala_c | (24,15 · +1,45) | 135° | parede do fundo + parede esquerda |
+| CAM_sala_d | (24,15 · −1,45) |  45° | parede esquerda + parede da janela |
+
+O script passou a conferir o enquadramento **antes** de gastar render: projeta as 4
+arestas verticais do canto da sala na câmera e devolve quais caem fora (lateral, atrás,
+teto cortado, piso cortado). Num plano de canto é normal duas caírem fora — o que
+importa é a aresta do canto oposto estar dentro.
+
+Renders: `29-sala-canto-C.png`, `30-sala-canto-D.png`, `31-sala-canto-B.png`,
+folha de contato em `32-sala-quatro-cantos.png`.
+
+**Revisão viva: 27.**
+
+### O que as vistas novas mostram
+
+- O canto do fundo-esquerda (vista C) é papel em duas direções, do piso ao teto, sem
+  nenhuma quebra. É o ponto mais fechado da sala.
+- Na vista B o sol bate direto no papel e revela a cor real dele, bem mais quente e
+  avermelhada do que o resto da sala sugere. O papel não é escuro; a sala é que tem
+  pouca luz chegando nele.
+- A vista D é a mais informativa: parede esquerda inteira de papel, a mancha de sol
+  subindo nela, e a janela no quadro. **É nessa parede que falta o vão de passagem.**
