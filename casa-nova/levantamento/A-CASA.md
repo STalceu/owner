@@ -54,7 +54,10 @@ Ambiente de passagem que eu não tinha catalogado — o Alceu apontou. É daqui 
   (é a "parede de revestimento" que eu tinha anotado na sala)
 - Pela passagem se vê a cozinha: parede de azulejo branco e a **porta de alumínio com
   grade diamante** que dá para fora
-- ⚠️ Falta: profundidade do ambiente, largura total, e quantas janelas
+- **Medido pelo Alceu 05/12 (app AR):** largura **2,22 m** (0,99 + 1,23 em dois trechos)
+  e **pé-direito 2,97 m**. Confiro as duas: o módulo da pedra dá 12,4 cm nas duas fotos,
+  então as leituras são consistentes entre si.
+- ⚠️ Falta: **profundidade** do ambiente e quantas janelas
 
 ### ESTÚDIO/ESCRITÓRIO — o quarto colado no banheiro
 É o quarto que já está modelado em 3D (revisão 7).
@@ -121,7 +124,10 @@ Em bom estado e moderna, destoa do resto.
 
 ## Ainda pendente
 
-- [ ] **Medidas reais** (FICHA-DE-MEDIDAS.md) — tudo hoje é estimativa de ±15% tirada de vídeo
+- [ ] **Medidas reais** (FICHA-DE-MEDIDAS.md) — quase tudo ainda é estimativa de ±15% de vídeo
+- [ ] 🔴 **PÉ-DIREITO: medido 2,97 m na área entre sala e cozinha.** O modelo 3D inteiro
+      (sala, estúdio, quarto) está com 2,60 m. Confirmar se 2,97 vale para a casa toda
+      e, se valer, refazer os três cômodos — são 37 cm a mais em cada parede
 - [ ] **Orientação solar** de cada janela (bússola do celular)
 - [ ] **Planta baixa**
 - [ ] Referências de pintura/papel de parede que o Alceu quer testar
