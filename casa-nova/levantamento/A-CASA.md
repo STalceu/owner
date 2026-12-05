@@ -43,8 +43,18 @@ Ambiente de passagem que eu não tinha catalogado — o Alceu apontou. É daqui 
 **outras janelas** que eu li como sendo da sala.
 - Fica **entre a sala e a cozinha**
 - Tem **janela própria** (mesmo caixilho de alumínio branco do resto da casa)
-- Acabamento e medidas: **a confirmar** — ainda não tenho frame bom deste ambiente isolado
-- ⚠️ Falta: quantas janelas, qual parede, se é corredor, copa ou sala de jantar
+- **Medida 05/12, foto do Alceu:** a parede do fundo tem a **passagem para a cozinha de
+  80 cm** (medida dele) e, à direita dela, um **pano de parede branca de ~1,10 m** até o
+  canto. Daí a parede vira e recua em direção à sala, e é nessa face que fica a janela.
+- Dois interruptores (placas 4x2) a ~22 cm do canto esquerdo da parede branca,
+  centro a ~1,30 m do piso
+- **Rodapé de 7 cm**, branco, mesmo da sala
+- Piso porcelanato claro brilhante, assentado reto
+- A jamba da abertura da sala para esta área é revestida de **mosaico de pedra bege**
+  (é a "parede de revestimento" que eu tinha anotado na sala)
+- Pela passagem se vê a cozinha: parede de azulejo branco e a **porta de alumínio com
+  grade diamante** que dá para fora
+- ⚠️ Falta: profundidade do ambiente, largura total, e quantas janelas
 
 ### ESTÚDIO/ESCRITÓRIO — o quarto colado no banheiro
 É o quarto que já está modelado em 3D (revisão 7).
@@ -116,4 +126,4 @@ Em bom estado e moderna, destoa do resto.
 - [ ] **Planta baixa**
 - [ ] Referências de pintura/papel de parede que o Alceu quer testar
 - [ ] O vídeo original tem **6min08** — os recortes cobrem só parte dele
-- [ ] **Área entre sala e cozinha:** não tenho frame isolado dela. Precisa de foto/vídeo
+- [x] **Área entre sala e cozinha:** foto recebida 05/12 e parede branca medida (~1,10 m)
