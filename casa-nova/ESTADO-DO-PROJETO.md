@@ -355,3 +355,102 @@ inteira. O canto que parecia caverna era, em boa parte, culpa de uma parede que 
 2. Largura do vão da escada, e de que lado da parede do fundo ele fica
 3. Quantos degraus, e a altura de um espelho
 4. Altura do pé-direito e as duas dimensões do piso da sala (ainda são ±15%)
+
+---
+
+# Rodada 05/12 — estúdio e quarto refeitos
+
+Com a sala aprovada ("essa imagem aí já é o suficiente"), os dois cômodos que faltavam
+do escopo foram construídos no mesmo padrão. A cena agora tem **os três ambientes**,
+afastados no eixo X para não se verem: sala em X ≈ 20, estúdio em X = 40, quarto em X = 50.
+
+## O método que resolveu a cor
+
+Eu estava errando a cor das paredes às cegas: o render saía cinza-esverdeado e eu ajustava
+no olho. Três tentativas, nenhuma acertou. O que funcionou foi **medir os dois lados**:
+
+1. Amostrar o frame do vídeo com PIL e anotar RGB + HSV
+2. Renderizar, carregar o PNG **dentro do Blender** com `colorspace_settings.name = 'Non-Color'`,
+   `img.reload()`, ler `img.pixels[:]` e tirar a mesma estatística
+3. Mexer na luz até o V bater
+
+| | vídeo | render final |
+|---|---|---|
+| parede do estúdio | H 20 S 9 **V 53** | H 42 **V 51** |
+| parede do quarto | H 40 S 36 **V 47** | H 42 S 33 **V 55** |
+| piso do quarto | V 48 | V 48 |
+| vista da janela | — | V 49 (era 100, estourada) |
+
+**Atenção:** `view_settings.use_white_balance` com temperatura baixa deixa a imagem **mais
+azul**, não mais quente. Eu liguei a 5000 K achando que ia aquecer e piorei tudo (V caiu
+para 29). Desliguei; a cor vem das luzes, cada uma com `light.color` em RGB explícito.
+
+**`light.use_temperature` não faz nada nesta build do Blender.** Foi por isso que a primeira
+passada de luz ficou fria. Sempre setar `light.color`.
+
+## ESTÚDIO/ESCRITÓRIO — o quarto colado no banheiro
+
+| | medida |
+|---|---|
+| cômodo | 3,40 × 3,60 × 2,60 m |
+| janela | 1,40 × 1,10 m, peitoril 1,00 |
+| vão de ar-condicionado | 0,55 × 0,44 m, base 2,08, moldura de madeira |
+| porta do banheiro | 0,70 × 2,00 m, alumínio marrom, 2 vidros, travessa a 1,05 |
+| porta do corredor | 0,80 × 2,10 m |
+| viga | desce a 2,30 nos primeiros 1,05 m |
+
+Piso mármore 45×45 **na diagonal**, bandô cinza, grade de 14 barras de 10 mm.
+Renders: `renders/39-estudio-A.png` e `renders/40-estudio-C.png`.
+
+## QUARTO
+
+| | medida |
+|---|---|
+| cômodo | 3,20 × 3,40 × 2,60 m |
+| janela | 1,20 × 1,07 m, peitoril 1,05, grade de 12 barras |
+| ar-condicionado de janela | 0,62 × 0,44 m, base 1,68, **branco com veneziana** |
+| porta do corredor | 0,80 × 2,10 m |
+| viga | desce a 2,26 nos primeiros 0,42 m |
+
+Piso mármore 45×45 **reto** (não diagonal — é o que o vídeo mostra).
+Fora: muro de concreto a 2,12 m e sebe verde. Sem ixória (essa é do estúdio).
+
+## A função `painel()`
+
+A casca dos dois cômodos saiu de uma função só, que recorta uma parede em pedaços
+em volta dos furos. Mesma chamada para estrutura (15 cm) e para a placa de pintura
+(8 mm, do lado de dentro, para poder trocar a cor sem mexer na alvenaria):
+
+```python
+painel(nome, eixo, pos, lado, a0, a1, z0, z1, furos, faixas)
+# furos: [(a0,a1,z0,z1), ...]   faixas: [(z0,z1,material,espessura), ...]
+```
+
+41 painéis no quarto, 44 no estúdio. É o que vai permitir testar pintura e papel
+de parede trocando um material, sem reconstruir nada.
+
+## Custo de render medido (EEVEE, nuvem, sem GPU)
+
+| | tempo |
+|---|---|
+| 4 × 640×427, taa 8 | ~100 s |
+| 4 × 700×467, taa 10 | ~115 s |
+| 2 × 1000×667, taa 18 | ~200 s |
+| 2 × 1000×667 taa 18 **+ medição em Python puro** | **300 s — no limite** |
+
+**Regra:** render e medição de pixel vão em operações separadas. Juntos estouram.
+
+**Créditos Higgsfield gastos até aqui: zero.** Construir e renderizar em Blender é grátis.
+
+## Ainda pendente
+
+- [ ] **Medidas reais** — tudo continua ±15% tirado de vídeo
+- [ ] **Orientação solar** de cada janela (bússola do celular). O azimute de hoje
+      (205° estúdio, 192° quarto) foi escolhido por estética, não por realidade
+- [ ] Ventilador de teto com luminária (aparece nos frames 77–79 do vídeo dos quartos)
+- [ ] Guarda-corpo de ferro branco da escada da sala
+- [ ] O jardim além da janela do estúdio ainda é caixa verde com cubo vermelho — é o
+      elemento menos convincente do render
+- [ ] Confirmar de que lado da parede do fundo da sala fica a escada
+- [ ] Mobília de biblioteca (a skill proíbe móvel de caixa e cilindro)
+- [ ] Exportar `.blend` para render final em Cycles na RTX 3070
