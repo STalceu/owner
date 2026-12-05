@@ -57,7 +57,14 @@ Ambiente de passagem que eu não tinha catalogado — o Alceu apontou. É daqui 
 - **Medido pelo Alceu 05/12 (app AR):** largura **2,22 m** (0,99 + 1,23 em dois trechos)
   e **pé-direito 2,97 m**. Confiro as duas: o módulo da pedra dá 12,4 cm nas duas fotos,
   então as leituras são consistentes entre si.
-- ⚠️ Falta: **profundidade** do ambiente e quantas janelas
+- **Fechado 05/12 pelo Alceu:** a parede lateral direita (onde está a janela) tem a
+  **mesma largura e a mesma altura da parede de pedra**. Logo o cômodo é **quadrado:
+  2,22 × 2,22 m, pé-direito 2,97 m**.
+- **Janela:** ~**1,00 m** de largura (medida do Alceu, "tem 1 metro"), **centralizada**
+  na parede lateral direita. Altura e peitoril ainda estimados no modelo (1,15 m de
+  altura, peitoril 0,78 m — da leitura da foto, faixa honesta 0,75–0,95 m)
+- ⚠️ Ainda estimado: **largura da abertura para a sala** (modelei 1,60 m, verga 2,20 m)
+  e as medidas exatas da janela
 
 ### ESTÚDIO/ESCRITÓRIO — o quarto colado no banheiro
 É o quarto que já está modelado em 3D (revisão 7).

@@ -454,3 +454,70 @@ de parede trocando um material, sem reconstruir nada.
 - [ ] Confirmar de que lado da parede do fundo da sala fica a escada
 - [ ] Mobília de biblioteca (a skill proíbe móvel de caixa e cilindro)
 - [ ] Exportar `.blend` para render final em Cycles na RTX 3070
+
+---
+
+## Rodada 05/12 (noite) — área entre sala e cozinha + teste da mesa do OLX
+
+### O cômodo, agora fechado
+O Alceu mediu com app AR e fechou a última dúvida por voz: a parede lateral direita (a da
+janela) tem a **mesma largura e altura da parede de pedra**. Logo:
+
+| | |
+|---|---|
+| Largura | **2,22 m** (medida AR) |
+| Profundidade | **2,22 m** (mesma da parede de pedra) |
+| Pé-direito | **2,97 m** (medido AR) |
+| Passagem pra cozinha | 0,80 × 2,10 m, na parede do fundo, à esquerda |
+| Janela | ~1,00 m, centralizada na parede da direita |
+| Abertura pra sala | 1,60 × 2,20 m — **estimada** |
+| Peitoril | 0,78 m — **estimado** (faixa honesta 0,75–0,95) |
+| Rodapé | 7 cm |
+
+### A mesa (anúncio OLX, R$400, 1,40 × 0,81, 4 cadeiras, madeira maciça)
+**Cabe.** Encostada na parede da janela, com o tampo (0,75 m) passando por baixo do
+peitoril (~0,78 m).
+
+- Sobram **1,37 m** de passagem livre — **0,91 m** com as duas cadeiras do lado ocupadas
+- A rota sala → cozinha **não cruza a mesa**: a passagem de 80 cm está na parede do fundo
+  e a mesa na parede da direita
+- **As cadeiras das pontas só cabem empurradas:** 0,40 m da ponta da mesa até a parede,
+  contra os ~0,75 m que uma pessoa precisa pra sentar. Sentam bem 2; pra 4, puxa a mesa
+
+### Como a mesa foi modelada
+Nada de caixa e cilindro: pés e fusos do encosto são **torneados de verdade**, por revolução
+de um perfil (função `torneado(nome, perfil, segs, cx, cy, mat)` — lista de `(z, raio)`).
+Tampo com perfil de borda em quatro lâminas (chanfro inferior, boleado, friso, boleado
+superior) e chanfro de 3–5 mm em tudo. Madeira procedural: `ShaderNodeTexWave` em bandas,
+distorção 16, mapeado com escala achatada no eixo do veio (`(1, 0.045, 1)` pro tampo,
+`(1, 1, 0.055)` pros torneados).
+
+### Armadilha nova: o nó de tijolo lê X e Y do vetor
+`ShaderNodeTexBrick` monta o padrão no plano **XY** do vetor de entrada. Numa parede com
+normal em Y (plano XZ), mandar `Geometry → Position` direto faz o padrão só variar em X:
+sai **faixa vertical lisa**, não fiada de pedra. Correto é `Separate XYZ → Combine XYZ`
+com `X=x, Y=z`. Mesmo problema valeria pra parede com normal em X (usar `X=y, Y=z`).
+
+### Custo de render medido (continuação da escada)
+- 3 renders 640×427 taa 8 + construção pesada: ~**150 s**
+- 3 renders 900×600 taa 14 + ajustes: ~**250 s**
+- 2 renders 900×600 taa 16 + refazer material: ~**120 s**
+
+Com o limite de 300 s, **900×600 taa 16 em 2 câmeras** é o teto confortável por operação.
+
+### Revisões
+35 → 36 quarto → 37 ajuste do quarto → **38 casca da área** → **39 mesa e cadeiras** →
+**40 pedra na face da sala, jardim, câmeras** → **41 remapeamento do tijolo** →
+**42 pedra refeita com peça menor e relevo**
+
+### Imagens
+- `renders/45-area-mesa-sala.png` — quem entra da sala
+- `renders/46-area-mesa-janela.png` — a mesa sob a janela
+- `renders/48-mesa-planta.png` — planta cotada com as folgas
+
+### Pendências que esta rodada abriu
+- [ ] 🔴 **Pé-direito 2,97 m** confirmado nesta área. Sala, estúdio e quarto estão com
+      2,60 m. Confirmar se 2,97 vale pra casa toda e, se valer, refazer os três
+- [ ] Medir com trena: **altura e peitoril da janela** da área, e a **abertura pra sala**
+- [ ] A pedra do mosaico ainda lê como ladrilho regular, não como pedra partida.
+      Resolver de verdade pede textura de imagem, não procedural
