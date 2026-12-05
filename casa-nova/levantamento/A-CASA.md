@@ -66,6 +66,15 @@ Ambiente de passagem que eu não tinha catalogado — o Alceu apontou. É daqui 
 - ⚠️ Ainda estimado: **largura da abertura para a sala** (modelei 1,60 m, verga 2,20 m)
   e as medidas exatas da janela
 
+### ⚠️ PÉ-DIREITO DA CASA
+**2,97 m medido na área entre sala e cozinha** (Alceu, app AR, 05/12). É a única altura
+medida da casa. Sala, estúdio e quarto estavam no modelo com 2,75 / 2,60 / 2,60 — todos
+chute meu — e subiram pra 2,97 na revisão 43 por consistência.
+
+- [ ] 🔴 **Confirmar com trena**: piso ao teto em qualquer parede da sala. Se der outro
+      número, os três cômodos voltam atrás
+- [ ] A casa tem **dois pavimentos**. O andar de cima pode ter altura diferente
+
 ### ESTÚDIO/ESCRITÓRIO — o quarto colado no banheiro
 É o quarto que já está modelado em 3D (revisão 7).
 - Paredes creme · piso bege efeito mármore ~45×45 **na diagonal**

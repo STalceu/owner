@@ -521,3 +521,65 @@ Com o limite de 300 s, **900×600 taa 16 em 2 câmeras** é o teto confortável 
 - [ ] Medir com trena: **altura e peitoril da janela** da área, e a **abertura pra sala**
 - [ ] A pedra do mosaico ainda lê como ladrilho regular, não como pedra partida.
       Resolver de verdade pede textura de imagem, não procedural
+
+
+---
+
+## Rodada 05/12 (noite, parte 2) — pé-direito 2,97 propagado
+
+O Alceu apontou que a medida da área deveria se propagar. Está certo, e o que ela atinge
+é o **pé-direito**.
+
+### Estado anterior (nenhum medido)
+| Cômodo | Altura no modelo | Origem |
+|---|---|---|
+| Sala | 2,75 m | chute meu |
+| Estúdio | 2,60 m | chute meu |
+| Quarto | 2,60 m | chute meu |
+| Área sala/cozinha | 2,97 m | **medido pelo Alceu** |
+
+### O que foi feito (revisão 43)
+Os três cômodos subiram para **2,97 m**, sem refazer a geometria: um script percorre os
+objetos de cada cômodo por prefixo (`SL*`, `ES*`, `QT*`) e decide por objeto —
+
+- `zmin` já perto do teto (laje, forro do corredor) → **move o objeto inteiro**
+- nome com `viga`, `plafon`, `bulbo`, `ban` → **move o objeto inteiro** (pendura na laje)
+- resto → **sobe só os vértices a menos de 5 mm do próprio topo**, e só se esse topo
+  alcança o teto antigo (`zmax ≥ h0 − 0,02`)
+- exterior (`ceu`, `muro`, `folha`, `tronco`, `esc`) → intocado
+
+Esse limiar de −0,02 é o que impede o ar-condicionado do estúdio (topo em 2,57) de esticar
+junto. Janelas, portas, rodapé e móveis ficam onde estavam, que é o correto: peitoril não
+sobe quando o teto sobe.
+
+Luzes de teto do cômodo (z entre 2,15 e 3,30) subiram junto; sol não, por ser direcional.
+
+### O que isso custa de material
+
+| Cômodo | Perímetro | Parede antes | Parede depois | A mais |
+|---|---|---|---|---|
+| Sala | 16,9 m | 46,5 m² | 50,3 m² | +3,7 m² |
+| Estúdio | 14,0 m | 36,4 m² | 41,6 m² | +5,2 m² |
+| Quarto | 13,2 m | 34,3 m² | 39,2 m² | +4,9 m² |
+| **Total** | | **117,2 m²** | **131,0 m²** | **+13,8 m²** |
+
+Papel de parede: **+13,8 m² ≈ 3 rolos a mais ≈ R$62** (rolo SHEIN de 45 cm × 10 m = 4,5 m²
+— conferir na embalagem, pode ser outro tamanho).
+
+Tinta: muda pouco. O teto não muda de área, e a faixa de cima de duas paredes vai de
+30,4 m² para 34,5 m² nos três cômodos somados (+4,1 m²). Teto + faixa dá 75,3 m²;
+a duas demãos, ~3,3 galões de 3,6 L.
+
+### O que eu NÃO consegui confirmar
+Se 2,97 vale pra casa toda. Tentei medir pelos frames do vídeo: o melhor frame (`q_03`)
+dá a razão pé-direito / peitoril = **2,42**, o que significa 2,60 m se o peitoril for
+1,08 e 2,97 m se o peitoril for 1,23. Os dois são plausíveis num quarto, e o frame é
+borrado demais pra decidir. **Só a trena resolve** — ver `FICHA-DE-MEDIDAS.md`.
+
+Vale lembrar que a casa tem dois pavimentos: o andar de cima pode ter outra altura.
+
+### Imagem
+- `renders/49-pe-direito-260-vs-297.png` — o mesmo quarto nas duas alturas
+
+### Revisão
+42 → **43 (`pe-direito-297`)**

@@ -82,3 +82,30 @@ Coloca um objeto de medida conhecida na cena de algumas fotos — uma folha A4 n
 
 Com o Bloco A + B + os vídeos eu já levanto a casca 3D com escala confiável.
 A planta baixa, quando chegar, serve pra **conferir** o que foi medido e fechar a espessura real das paredes.
+
+---
+
+## 🔴 AS 7 MEDIDAS QUE DESTRAVAM O MODELO INTEIRO (05/12, noite)
+
+Depois que o Alceu mediu a área entre sala e cozinha (2,22 × 2,22 × 2,97), ficou claro que
+**aquele é o único cômodo com medida de verdade**. Sala, estúdio e quarto continuam com
+estimativa de foto (±15%) — inclusive o pé-direito, que eu tinha chutado em 2,75 na sala e
+2,60 nos outros, e que agora subi pra 2,97 por consistência.
+
+Com estes 7 números o modelo inteiro deixa de ser chute:
+
+| # | Medida | Por quê |
+|---|---|---|
+| 1 | **Piso ao teto**, em qualquer parede da sala | Confirma se 2,97 vale pra casa toda. É a medida que escala tudo |
+| 2 | Sala — parede com a janela | |
+| 3 | Sala — parede perpendicular a ela | |
+| 4 | Estúdio — parede com a janela | |
+| 5 | Estúdio — parede perpendicular | |
+| 6 | Quarto — parede com a janela | |
+| 7 | Quarto — parede perpendicular | |
+
+**Bônus, se der:** altura e peitoril da janela da área entre sala e cozinha (hoje 1,15 e
+0,78 estimados por foto) e a largura da abertura pra sala (hoje 1,60 estimada).
+
+Dica: medir rente ao rodapé, de canto a canto. Se a trena não alcançar, medir em duas
+partes e somar.
