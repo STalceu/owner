@@ -1,8 +1,11 @@
 # Estado do projeto — maquete 3D da casa nº 10
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão atual:** 9 · **Créditos gastos: 0**
-**Atualizado:** 04/12/2026
+**Revisão atual:** 43 · **Créditos gastos: 0**
+**Atualizado:** 06/12/2026
+
+> **Leia primeiro:** o resumo do estado de cada cômodo está em
+> [`PANORAMA.md`](PANORAMA.md). Este arquivo é o diário técnico, em ordem cronológica.
 
 ---
 
