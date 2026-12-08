@@ -121,7 +121,99 @@ Os passos 1 a 5 cabem num fim de semana e já entregam o cômodo.
 
 ---
 
-## Sala e quarto — o que vem depois
+## Orçamento — sala (4,60 × 3,86 × 2,97)
+
+A sala é o cômodo que mais muda, porque o terracota que já está lá é meio caminho: ele vira
+preto com menos demãos do que branco viraria.
+
+| Item | Qtd | Faixa |
+|---|---|---|
+| Tinta acrílica fosca preta 3,6 L (25 m² × 3 demãos) | 2 | R$ 220 – 330 |
+| Tinta osso 3,6 L (faixa alta 15 m² + teto 18 m²) | 2 | R$ 220 – 330 |
+| Vinil dourado: friso de 2 cm × 17 m | — | R$ 170 – 280 |
+| Vinil dourado: 3 chicotes na parede do sofá | ~1,2 m² | R$ 150 – 240 |
+| Película vitral âmbar + verde (só as vergas da janela) | 1 | R$ 21 – 45 |
+| **Corrimão de latão na escada** (tubo 1¼" 1,2 m + 2 flanges + verniz) | — | R$ 180 – 350 |
+| Tinta preta pros 3 degraus e o reveal | — | sobra da lata |
+| Rolo, fita, massa, lixa | — | R$ 80 – 140 |
+| **Subtotal casca** | | **R$ 1.041 – 1.715** |
+
+| Luz, têxtil e móvel | Faixa |
+|---|---|
+| Abajur de pé de latão com cúpula âmbar | R$ 220 – 650 |
+| Cortina de veludo verde 2,0 × 2,3 + varão de latão | R$ 200 – 480 |
+| Tapete escuro 2,6 × 2,5 | R$ 250 – 700 |
+| Namoradeira de garimpo pra retapear em veludo verde | R$ 400 – 1.200 |
+| Mesa baixa oval de garimpo | R$ 150 – 450 |
+| **Subtotal** | **R$ 1.220 – 3.480** |
+
+A escada de ferro branco é a peça Art Nouveau mais forte da casa e já está paga. Pintada de
+preto com corrimão de latão, ela sozinha carrega o cômodo.
+
+---
+
+## Orçamento — quarto (3,20 × 3,40 × 2,97)
+
+Aqui a dose é a menor das três: **preto só na parede da cabeceira**, osso nas outras três e
+no teto. Dormir dentro de uma caixa preta não funciona — e sai caro repintar.
+
+| Item | Qtd | Faixa |
+|---|---|---|
+| Tinta acrílica fosca preta 3,6 L (10 m², parede da cabeceira) | 1 | R$ 110 – 165 |
+| Tinta osso 3,6 L (3 paredes 29 m² + teto 11 m²) | 2 | R$ 220 – 330 |
+| Vinil dourado: friso de 2 cm × 13 m | — | R$ 130 – 215 |
+| Vinil dourado: 2 chicotes ladeando a cama | ~0,8 m² | R$ 100 – 170 |
+| Rolo, fita, massa, lixa | — | R$ 60 – 110 |
+| **Subtotal casca** | | **R$ 620 – 990** |
+
+| Luz, têxtil e móvel | Faixa |
+|---|---|
+| 2 arandelas de latão com cúpula âmbar | R$ 180 – 560 |
+| Cabeceira de madeira escura de garimpo (ou MDF + verniz ébano) | R$ 250 – 800 |
+| 2 criados-mudos escuros | R$ 200 – 700 |
+| Cortina de veludo verde 1,8 × 2,3 + varão | R$ 180 – 420 |
+| Roupa de cama cor de linho + manta verde | R$ 200 – 500 |
+| Tapete 2,0 × 2,6 | R$ 200 – 550 |
+| **Subtotal** | **R$ 1.210 – 3.530** |
+
+---
+
+## A casa inteira
+
+| | Mínimo | Completo |
+|---|---|---|
+| Estúdio | R$ 900 – 1.300 | R$ 2.005 – 4.450 |
+| Sala | R$ 1.041 – 1.715 | R$ 2.261 – 5.195 |
+| Quarto | R$ 620 – 990 | R$ 1.830 – 4.520 |
+| **Total** | **R$ 2.561 – 4.005** | **R$ 6.096 – 14.165** |
+| Repintar de branco na saída (os três) | | **+ R$ 600 – 950** |
+
+**Mínimo** = tinta, friso, vitral e lâmpadas quentes. Já vira outra casa.
+**Completo** = com cortina, tapete, luminária e móvel de garimpo.
+
+Dá pra fazer um cômodo por mês e a casa fica pronta em março, pagando por etapa.
+A ordem que rende mais: **estúdio → sala → quarto**. O estúdio porque é onde você trabalha,
+a sala porque é o que visita vê, o quarto por último porque é o mais barato e o mais rápido.
+
+---
+
+## O que já está no 3D
+
+Os três cômodos estão montados no Blender na nuvem, na revisão 80, **com zero crédito gasto**.
+Dá pra girar a câmera e mudar cor antes de comprar lata.
+
+| Cômodo | Render | O que foi modelado |
+|---|---|---|
+| Estúdio | `renders/61-estudio-black-nouveau.png` | preto até 2,10 + osso + friso, 3 chicotes, vitral âmbar na verga com 3 discos, mesa de trabalho com monitores, cadeira Thonet, aparador, pendente de cúpula âmbar, cortina de veludo |
+| Sala | `renders/62-sala-black-nouveau.png` | mesma casca, escada preta com corrimão de latão, namoradeira de veludo verde com ripas de ébano, mesa oval, abajur de pé, vitral só nas vergas |
+| Quarto | `renders/63-quarto-black-nouveau.png` | preto só na cabeceira, cama com cabeceira de ripas e crista de latão, 2 criados-mudos, 2 arandelas âmbar, cortina de veludo, manta verde |
+
+Os renders da nuvem são preview em EEVEE com 8 amostras, só pra conferir composição e cor.
+**O render final sai na sua RTX 3070**, em Cycles com OptiX.
+
+---
+
+## Sala e quarto — a lógica da dose
 
 Mesma gramática, dose diferente:
 

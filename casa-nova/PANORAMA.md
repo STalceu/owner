@@ -1,7 +1,7 @@
 # Panorama — maquete 3D da casa nova
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão 69** · **créditos gastos: 0** · atualizado 08/12/2026
+**Revisão 80** · **créditos gastos: 0** · atualizado 08/12/2026
 
 Para que serve: testar cor de parede, papel de parede e móvel **antes de gastar dinheiro**.
 Tudo modelado em Blender, sem IA. O render final sai na sua RTX 3070.
@@ -19,6 +19,24 @@ Tudo modelado em Blender, sem IA. O render final sai na sua RTX 3070.
 
 O pé-direito de **2,97 m** é a sua medida da área, levada para os outros três.
 Antes eu tinha chutado 2,75 na sala e 2,60 nos outros.
+
+---
+
+## Black Nouveau — o projeto de interiores
+
+Os três cômodos estão vestidos. Art Nouveau com a paleta invertida: preto fosco até 2,10 m,
+osso acima, friso de latão na divisa, vitral âmbar e verde-garrafa, veludo verde e ébano.
+Tudo reversível — é casa alugada, não tem obra.
+
+| Cômodo | Dose | Render |
+|---|---|---|
+| **Estúdio** | preto nas 4 paredes até 2,10 | `renders/61-estudio-black-nouveau.png` |
+| **Sala** | preto nas 4 paredes até 2,10 + escada preta com corrimão de latão | `renders/62-sala-black-nouveau.png` |
+| **Quarto** | preto **só** na parede da cabeceira | `renders/63-quarto-black-nouveau.png` |
+
+Projeto executável com orçamento: **`projeto/BLACK-NOUVEAU.md`**
+Casa inteira: R$ 2.561 – 4.005 no mínimo, R$ 6.096 – 14.165 completo, mais R$ 600 – 950 pra
+repintar de branco na saída.
 
 ---
 

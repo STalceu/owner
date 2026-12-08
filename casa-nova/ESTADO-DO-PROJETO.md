@@ -711,3 +711,57 @@ faixa sem cortar a malha.
 
 ### Revisões
 62 → 63 → 64 → 65 → 66 → 67 → 68 → **69**
+
+---
+
+## Rodada 08/12 (noite) — Black Nouveau nos três cômodos
+
+Pedido do Alceu: *"faça um design de interiores nessa casa no Black Noveau"*, com as escolhas
+dele: os três em sequência, direção preto e latão com vitral âmbar, só o executável com
+orçamento, e mantendo a mesa de mogno com as 4 cadeiras, a parede de pedra e o piso creme.
+
+Revisões 70 → 80. Zero crédito.
+
+### O que o 3D ganhou
+
+| Rev | O que entrou |
+|---|---|
+| 70-72 | estúdio: casca preto/osso/latão, chicotes, vitral, mesa, Thonet, aparador, pendente |
+| 73-75 | correção do vitral e da cúpula |
+| 76-77 | sala: casca, escada preta com corrimão, namoradeira, mesa oval, abajur, cortinas |
+| 78-80 | quarto: cabeceira preta, cama de ripas com crista de latão, criados, arandelas |
+
+### Três erros e o que eles ensinaram
+
+**1. Os discos do vitral saíram pretos — e não eram os discos.**
+Troquei o material duas vezes, subi emissão até 3,4, e continuavam pretos. O raycast mostrou
+que o que estava no pixel era `NVE_vit_aro_0/1/2`: eu tinha feito os aros de latão como
+**discos cheios**, não como anéis, e eles cobriam o vidro inteiro. Metal escuro na frente de
+uma janela estourada = preto.
+→ *Antes de mexer no material pela terceira vez, perguntar ao raycast o que está no pixel.*
+É a terceira vez neste projeto que o raycast resolve em 10 segundos o que duas rodadas de
+palpite não resolveram.
+
+**2. A cúpula do pendente saía branca com emissão 3,6.**
+Emissão acima de 1,0 satura o canal vermelho e o view transform devolve branco. Com 0,85 e a
+cor (0,92 / 0,33 / 0,045) ela lê âmbar.
+→ *Pra cor de luz emissiva, força abaixo de 1,0 e deixa a luz de verdade iluminar.*
+
+**3. `EST_nv_osso` tinha sumido.** Material sem usuário é limpo no checkpoint. Agora todo
+script cria o material se ele não existir, em vez de buscar pelo nome e quebrar.
+
+### A decisão de projeto que carrega tudo
+
+**Preto só até 2,10 m**, na linha da verga da porta, com osso acima e um friso de latão de
+2 cm na divisa. Um cômodo de 2,97 m pintado de preto do chão ao teto fecha. A faixa clara em
+cima é o que deixa respirar — e a linha de latão é o movimento de maior efeito por real gasto
+do projeto inteiro.
+
+No quarto a dose cai de novo: preto **só** na parede da cabeceira.
+
+### O que ficou de fora
+
+- Painéis acústicos do estúdio (estão no orçamento, não no 3D)
+- A pedra da copa ainda lê como tijolinho, não como pedra empilhada
+- A porta da cozinha no fim da passagem da copa continua um vão vazio
+- Altura da janela da copa: ainda a única medida que falta naquele cômodo
