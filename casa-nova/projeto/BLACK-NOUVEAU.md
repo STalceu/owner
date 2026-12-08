@@ -199,14 +199,17 @@ a sala porque é o que visita vê, o quarto por último porque é o mais barato 
 
 ## O que já está no 3D
 
-Os três cômodos estão montados no Blender na nuvem, na revisão 80, **com zero crédito gasto**.
+Os três cômodos estão montados no Blender na nuvem, na revisão 85, **com zero crédito gasto**.
 Dá pra girar a câmera e mudar cor antes de comprar lata.
 
 | Cômodo | Render | O que foi modelado |
 |---|---|---|
 | Estúdio | `renders/61-estudio-black-nouveau.png` | preto até 2,10 + osso + friso, 3 chicotes, vitral âmbar na verga com 3 discos, mesa de trabalho com monitores, cadeira Thonet, aparador, pendente de cúpula âmbar, cortina de veludo |
-| Sala | `renders/62-sala-black-nouveau.png` | mesma casca, escada preta com corrimão de latão, namoradeira de veludo verde com ripas de ébano, mesa oval, abajur de pé, vitral só nas vergas |
+| Estúdio, parede dos painéis | `renders/66-estudio-paineis-acusticos.png` | os 3 painéis acústicos de feltro verde com moldura de latão, o aparador e a porta do banheiro |
+| Sala | `renders/62-sala-black-nouveau.png` | mesma casca, namoradeira de veludo verde com ripas de ébano, mesa oval, abajur de pé, vitral só nas vergas |
+| Sala, a escada | `renders/65-sala-escada-corrimao.png` | os 3 degraus pretos com focinho de latão e o corrimão — a peça Art Nouveau que já está paga |
 | Quarto | `renders/63-quarto-black-nouveau.png` | preto só na cabeceira, cama com cabeceira de ripas e crista de latão, 2 criados-mudos, 2 arandelas âmbar, cortina de veludo, manta verde |
+| Copa (fora do escopo Nouveau) | `renders/64-copa-pedra-e-porta.png` | a pedra refeita pra ler como pedra empilhada e a porta da cozinha, que era um vão vazio |
 
 Os renders da nuvem são preview em EEVEE com 8 amostras, só pra conferir composição e cor.
 **O render final sai na sua RTX 3070**, em Cycles com OptiX.

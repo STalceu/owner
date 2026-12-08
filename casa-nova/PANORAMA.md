@@ -1,7 +1,7 @@
 # Panorama — maquete 3D da casa nova
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão 80** · **créditos gastos: 0** · atualizado 08/12/2026
+**Revisão 85** · **créditos gastos: 0** · atualizado 08/12/2026
 
 Para que serve: testar cor de parede, papel de parede e móvel **antes de gastar dinheiro**.
 Tudo modelado em Blender, sem IA. O render final sai na sua RTX 3070.

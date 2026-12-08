@@ -765,3 +765,39 @@ No quarto a dose cai de novo: preto **só** na parede da cabeceira.
 - A pedra da copa ainda lê como tijolinho, não como pedra empilhada
 - A porta da cozinha no fim da passagem da copa continua um vão vazio
 - Altura da janela da copa: ainda a única medida que falta naquele cômodo
+
+---
+
+## Rodada 08/12 (fim da noite) — fechando as pendências
+
+Revisões 81 → 85.
+
+| O que estava pendente | O que foi feito |
+|---|---|
+| Pedra da copa lia como tijolinho | refeita: era **9,8 × 4,8 cm** (isso é pastilha). Agora 47 × 16,8 com uma segunda fiada de 31,5 × 11,2 misturada **em manchas** por ruído, não meio a meio |
+| Porta da cozinha era um vão vazio | porta com batente, guarnição, soleira, folha entreaberta a 30° com duas almofadas e maçaneta dos dois lados; e um pedaço de cozinha atrás (bancada, armário, aéreo) pra não ser um buraco preto |
+| Painéis acústicos "faltando" no estúdio | **já estavam lá** desde a revisão 71. A câmera é que nunca olhou pra aquela parede. Erro meu de leitura, não do modelo |
+| Escada da sala nunca apareceu | câmera nova `CAM_sala_esc` |
+
+### O erro que eu cometi duas vezes na mesma noite
+
+Fiz **moldura como chapa cheia**. Duas vezes:
+
+1. `NVE_vit_aro_0/1/2` — os aros de latão do vitral eram discos cheios cobrindo o vidro.
+   Resultado: três círculos pretos na janela. Gastei dois renders mexendo no material do
+   vidro antes de dar um raycast e descobrir que o vidro nem estava no pixel.
+2. `NVE_panq_0/1/2` — as molduras dos painéis acústicos eram chapas cheias cobrindo o feltro.
+   Resultado: três retângulos dourados no lugar de três painéis verdes.
+
+→ **Regra: anel, aro, moldura e caixilho se constroem vazados desde o primeiro vértice.**
+Desenhar a chapa cheia e contar que o que está atrás apareça não funciona — e o sintoma
+(uma cor errada numa superfície) parece problema de material, que é justamente o lugar
+errado pra procurar.
+
+### Ainda em aberto
+
+- 🔴 **Altura da janela da copa** — do peitoril ao topo do vão. É a única medida que falta
+  naquele cômodo, e só sai com a sua trena.
+- 🔴 **Confirmar o pé-direito de 2,97** numa medida na sala.
+- As outras 6 medidas da `FICHA-DE-MEDIDAS.md`, e a orientação solar de cada janela.
+- Ventilador de teto da sala.
