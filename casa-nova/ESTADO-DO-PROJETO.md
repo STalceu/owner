@@ -586,3 +586,97 @@ Vale lembrar que a casa tem dois pavimentos: o andar de cima pode ter outra altu
 
 ### Revisão
 42 → **43 (`pe-direito-297`)**
+
+---
+
+## Rodada 08/12 — a mesa chegou, e era outra
+
+O Alceu comprou a mesa do OLX, montou na **copa** (o cômodo entre a cozinha e a sala — ele
+não sabia o nome) e mandou 8 fotos pedindo fidelidade de design e de material, posição
+certa embaixo da janela, e a proporção mesa × janela.
+
+As 8 fotos vieram do Galaxy S25 com **EXIF Orientation 6**: deitadas. Qualquer medição antes
+de `ImageOps.exif_transpose` sai errada em 90°. Cópias corrigidas em `R_p1..R_p8`.
+
+### A mesa virou régua
+
+A borda do fundo do tampo encosta no plano da parede da janela. Então **uma única escala
+horizontal (px/m) serve pra mesa e pra janela**. Varredura de gradiente em `R_p1.jpg`:
+
+- borda do fundo do tampo: `y = −0,02425·x + 2410,72`
+- cantos em x = 310 e x = 2430 → **2120 px = 1,40 m → 1514 px/m**
+- peitoril em y = 2003
+
+| Medida | Antes (chute de foto) | Agora (medida) |
+|---|---|---|
+| Largura da janela | 1,20 | **1,00 m** (vão interno 0,94, marco a marco 1,08) |
+| Peitoril | 0,78 | **0,98 m** — eu estava 20 cm errado |
+| Altura da janela | 1,15 | **≥ 1,30 m** — o topo está cortado nas 8 fotos |
+
+Confere por EXIF: `FocalLengthIn35mmFilm: 23` → f = 4000 × 23 / 36 = **2555,6 px** →
+câmera a 1,69 m da parede, a ~1,00 m de altura. Bate com a geometria da mesa.
+
+**Posição real da mesa:** centro 0,29 m deslocado pro lado da sala; 7 cm do canto da sala,
+54 cm do lado da cozinha; o tampo passa **23 cm por baixo do peitoril**.
+
+### O que as fotos corrigiram no modelo
+
+| Peça | Como eu tinha modelado | Como é de verdade |
+|---|---|---|
+| Base da mesa | 4 pernas torneadas | **cavalete**: dois painéis recortados em S, sapata, espiga passante travada com cunha horizontal |
+| Cadeiras | 3 balaústres + almofada | **coloniais**: pináculo de bola, crista ondulada, 5 táboas chatas afiladas, assento maciço recortado |
+| Grade da janela | 10 barras verticais | **losango** (30 barras, passo 0,19, inclinação 57,7°) |
+| Fora da janela | muro de jardim + arbustos | beiral de telha, mangueira, crótons, encosta e cidade lá embaixo |
+
+### Armadilhas desta rodada
+
+**Madeira vira zebra.** O período do `BANDS` do Wave é `0,314 / escala` em metros. Escala 10
+dá listra de 3 cm — código de barras. Madeira precisa de **duas ondas**: figura de catedral
+larga (escala 5,5–7, distorção 6,5) pra cor, e veio fino (escala 40–56) multiplicado por
+cima. E a rampa de cor tem que ser **de baixo contraste** — tampo colado não é zebra.
+Primeira tentativa ficou listrada mesmo com as duas ondas, porque a rampa ia de 0,034 a
+0,160 linear. Fechou em 0,052 → 0,122 com interpolação EASE.
+
+**Cor de madeira sai da foto, não da cabeça.** Mediana por faixa de luminância nas 8 fotos:
+escuro `#321e1d`, médio `#482c2b`, claro `#7c5d49` — matiz 10–26°, saturação 0,22–0,30.
+Eu estava usando vermelho de saturação 0,33 e matiz 2°: virou mogno de novela.
+
+**Distância de bump mata o normal.** 0,019–0,026 numa máscara de tijolo deixou a parede de
+pedra **preta com linhas brancas**. Tem que ser 0,0012 / 0,0045 / 0,0060 encadeados.
+
+**O plano de céu bloqueava a vista.** `ARX_ceu` estava em X 75,72 — na frente da cidade
+(X 84–146). Virou X = 330, 9× em Y, 7× em Z, 22 m mais alto, com gradiente emissivo.
+
+**Mapeamento de parede tem que valer pros dois normais.** A pedra está na **sala**, numa
+placa com normal em **X**, vista pelo vão. O material mapeava assumindo normal em Y
+(`Combine XYZ ← x, z`), e a textura degenerou em corduroy vertical. Solução que vale pras
+duas orientações e é contínua entre placas coplanares:
+
+```python
+U = x + y     # numa parede de normal X, x é constante → U = const + y
+V = z         # numa parede de normal Y, y é constante → U = x + const
+```
+
+Descoberto com raycast pela câmera, que é a forma honesta de saber o que está em cada pixel:
+
+```python
+ok,loc,nor,idx,obj,mw = S.ray_cast(dg, cam.matrix_world.translation, dw)
+```
+
+### Custo de render (cena de ~740 objetos + ~2000 quads de folha)
+
+| Tentativa | Resultado |
+|---|---|
+| 2 renders 1000×667 taa 14 numa operação | **EXECUTION_TIMEOUT** (300 s) |
+| 1 render 1000×667 taa 8 | ~3 min, passa |
+
+Regra nova: **um render por operação**.
+
+### Revisões
+45 → 46 (`mesa-cavalete-01`) → 47 (`janela-losango-01`) → 48 (`cadeira-colonial-01`)
+→ 49 (`copa-madeira-pedra-vista-01`) → 51 (`copa-vista-pedra-02`) → 53 (`copa-ceu-pedra-03`)
+→ 55 (`copa-mad-pedra-04`) → **57 (`copa-mad-contraste-01`)**
+
+### Pendência que sobrou
+🔴 **Altura da janela da copa** — trena do peitoril ao topo do vão. É a única medida que
+falta neste cômodo. Está modelada em 1,30.

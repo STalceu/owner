@@ -109,3 +109,22 @@ Com estes 7 números o modelo inteiro deixa de ser chute:
 
 Dica: medir rente ao rodapé, de canto a canto. Se a trena não alcançar, medir em duas
 partes e somar.
+
+
+---
+
+## Atualização 08/12/2026 — as fotos da mesa fecharam duas medidas
+
+Com a mesa de 1,40 m dentro do quadro, deu pra medir a parede da janela da copa:
+
+| Medida | Status |
+|---|---|
+| Largura da janela da copa | ✅ **1,00 m** — fechado (sua medida + foto) |
+| Peitoril da janela da copa | ✅ **0,98 m** — fechado pela foto (eu tinha 0,78) |
+| **Altura da janela da copa** | 🔴 **falta** — o topo não aparece em nenhuma foto |
+
+### A medida que falta, em 30 segundos
+Fita do **peitoril até o topo do vão** da janela da copa. Modelei 1,30 m.
+Se der outra coisa, me manda o número que eu corrijo o 3D.
+
+As outras 7 medidas da lista acima continuam valendo.

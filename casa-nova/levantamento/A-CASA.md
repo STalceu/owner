@@ -60,11 +60,30 @@ Ambiente de passagem que eu não tinha catalogado — o Alceu apontou. É daqui 
 - **Fechado 05/12 pelo Alceu:** a parede lateral direita (onde está a janela) tem a
   **mesma largura e a mesma altura da parede de pedra**. Logo o cômodo é **quadrado:
   2,22 × 2,22 m, pé-direito 2,97 m**.
-- **Janela:** ~**1,00 m** de largura (medida do Alceu, "tem 1 metro"), **centralizada**
-  na parede lateral direita. Altura e peitoril ainda estimados no modelo (1,15 m de
-  altura, peitoril 0,78 m — da leitura da foto, faixa honesta 0,75–0,95 m)
+- **Janela — medida 08/12 nas 8 fotos da mesa**, usando a mesa de 1,40 m como régua
+  dentro da própria foto (a borda de fundo do tampo encosta na parede, então vale a
+  mesma escala da janela: 2120 px = 1,40 m → **1514 px/m no plano da parede**):
+  - **Largura 1,00 m** — bate com a medida do Alceu ✅
+  - **Peitoril 0,98 m do piso** (eu tinha 0,78 — errei 20 cm pra baixo). Dois caminhos
+    independentes dão o mesmo: (a) a faixa de parede entre o tampo (0,75) e o peitoril
+    mede 383 px = 0,253 m; (b) na foto p1 o peitoril cai exatamente no eixo óptico, e a
+    altura da câmera sai em ~1,00 m pela geometria da mesa
+  - **Altura ≥ 1,30 m** — o topo da janela **não aparece em nenhuma das 8 fotos**, então
+    1,30 é o mínimo medido, não a medida. Modelei 1,30 (topo a 2,28 m)
+  - **Grade de LOSANGO**, não barra vertical. Losango de ~0,12 × 0,19 m, barra branca
+  - Caixilho branco de correr, **2 folhas**, montante no meio
+  - Peitoril de granito claro, com pingadeira do lado de fora
+- **Posição da mesa (como o Alceu deixou):** encostada na parede da janela, com a ponta
+  praticamente no canto da sala. Centro da mesa 0,29 m deslocado do centro da janela,
+  para o lado da sala. Sobram 7 cm até o canto da sala e 54 cm até o da cozinha.
+- **Fora da janela:** beiral de telha cerâmica com **caibro aparente** logo acima,
+  mangueira, crótons de folha rosa e verde perto da janela, e a **cidade lá embaixo** —
+  a casa está no alto de um morro. Não é muro com arbusto, como eu tinha modelado.
 - ⚠️ Ainda estimado: **largura da abertura para a sala** (modelei 1,60 m, verga 2,20 m)
-  e as medidas exatas da janela
+  e **a altura da janela**
+
+**Nome do cômodo:** isso se chama **copa** (ou sala de jantar / área de refeições) — o
+espaço de refeição entre a cozinha e a sala.
 
 ### ⚠️ PÉ-DIREITO DA CASA
 **2,97 m medido na área entre sala e cozinha** (Alceu, app AR, 05/12). É a única altura
