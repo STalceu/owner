@@ -680,3 +680,34 @@ Regra nova: **um render por operação**.
 ### Pendência que sobrou
 🔴 **Altura da janela da copa** — trena do peitoril ao topo do vão. É a única medida que
 falta neste cômodo. Está modelada em 1,30.
+
+### Correção da noite de 08/12 — duas fotos do Alceu mudaram três acabamentos
+
+Ele mandou duas fotos noturnas: a sala inteira, e a copa vista da sala pelo vão.
+
+| O que eu tinha | O que é |
+|---|---|
+| Pedra na parede da sala | **Pedra na parede X = 60,00, em frente à janela** |
+| Pedra na parede da cozinha | Cozinha é reboco branco com rodapé |
+| Sala verde inteira | Sala **bicolor**: creme em cima, terracota embaixo, divisa a 1,18 m |
+| Espessura do vão laranja | Espessura do vão **branca**, igual à copa |
+| Madeira marrom | **Mogno vermelho envernizado** |
+| Piso cinza fosco | **Porcelanato creme polido**, espelhado |
+
+A pedra fecha com o que ele tinha dito em texto: *"a parede onde a janela se encontra tem a
+mesma largura que a parede de pedra, e altura também"*. São as duas paredes paralelas de
+2,22 × 2,97. Olhando da sala pelo vão, a pedra aparece **à esquerda**, correndo pro fundo
+até a porta da cozinha — exatamente como na foto.
+
+Lição: **duas respostas em texto não substituem uma foto do espaço.** Eu perguntei
+"onde fica a pedra" com três opções e nenhuma era a certa; a foto resolveu em 10 segundos.
+
+Câmera nova `CAM_copa_vao` em (61,10, −2,60, 1,55), lente 24, rz 0 — repete o enquadramento
+da foto dele, pra poder comparar lado a lado.
+
+Material novo `ARE_sala_bicolor`: `Geometry.Position → Separate XYZ → Z → Greater Than(1,18)
+→ Mix` entre terracota (0,520 0,210 0,125) e creme (0,720 0,620 0,530). Resolve pintura em
+faixa sem cortar a malha.
+
+### Revisões
+62 → 63 → 64 → 65 → 66 → 67 → 68 → **69**

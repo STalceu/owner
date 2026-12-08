@@ -168,3 +168,28 @@ Em bom estado e moderna, destoa do resto.
 - [ ] Referências de pintura/papel de parede que o Alceu quer testar
 - [ ] O vídeo original tem **6min08** — os recortes cobrem só parte dele
 - [x] **Área entre sala e cozinha:** foto recebida 05/12 e parede branca medida (~1,10 m)
+
+### Correção 08/12 (noite) — onde fica cada acabamento na copa
+
+Confirmado pelo Alceu, com as fotos 6, 7 e 8:
+
+| Parede da copa | Onde | Acabamento |
+|---|---|---|
+| Janela | X 62,22 | reboco branco, janela 1,00 × ≥1,30, peitoril 0,98, grade de losango |
+| Cozinha | Y +1,11, porta de 0,80 | reboco branco com rodapé |
+| Sala | Y −1,11, vão de 1,60 × 2,20 | reboco branco; a espessura do vão também é **branca** |
+| **Em frente à janela** | **X 60,00** | **mosaico de pedra**, do chão ao teto, 2,22 × 2,97 |
+
+A pedra fica **na parede oposta à da janela** — por isso, olhando da sala pelo vão, ela
+aparece à esquerda, correndo pro fundo até a porta da cozinha. Isso fecha com o que o Alceu
+disse antes: *"a parede onde a janela se encontra tem a mesma largura que a parede de pedra,
+e altura também"* — as duas têm 2,22 × 2,97 e são paralelas.
+
+A **sala** é **bicolor**: creme em cima, **terracota embaixo**, com a divisa a ~1,18 m
+(medido nas fotos de 08/12 à noite). Tem também uma parede verde noutro trecho da sala.
+
+**A madeira da mesa e das cadeiras é mogno vermelho envernizado, não marrom.**
+Medido nas fotos bem iluminadas (6, 7 e 8): `#371414` / `#3b1a1a` / `#472225`.
+As fotos 1 e 2 estão em contraluz e dessaturam a madeira — não servem pra cor.
+
+**O piso é porcelanato creme polido, espelhado** (`#cdcfc5`), não cinza fosco.
