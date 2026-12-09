@@ -1,6 +1,6 @@
 # Sem pelicula na janela, almofadas refeitas, abajur e LED em 2700 K, sofa (88 -> 89)
 # Roda dentro do Blender, em cima da revisao 88 do projeto. Fica aqui como registro:
-# o arquivo casa-nova-rev90.blend ja tem tudo isto aplicado.
+# o arquivo casa-nova.blend ja tem tudo isto aplicado.
 
 import bpy, math
 exec(bpy.data.texts['CASA_lib'].as_string(), globals())

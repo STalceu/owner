@@ -1,7 +1,7 @@
 # Panorama — maquete 3D da casa nova
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão 90** · **créditos gastos: 0** · atualizado 09/12/2026
+**Revisão 91** · **créditos gastos: 0** · atualizado 09/12/2026
 
 Para que serve: testar cor de parede, papel de parede e móvel **antes de gastar dinheiro**.
 Tudo modelado em Blender, sem IA. O render final sai na sua RTX 3070.
@@ -41,7 +41,8 @@ pintura, vão, pedra, escada e janelas caem no lugar. Tudo em
 [`levantamento/MEDICAO-SALA-COPA.md`](levantamento/MEDICAO-SALA-COPA.md).
 
 A sala como está hoje: `renders/71-sala-atual.png` · olhando pra copa:
-`renders/73-sala-atual-para-a-copa.png` · a escada: `renders/75-sala-atual-escada.png`
+`renders/73-sala-atual-para-a-copa.png` · a escada: `renders/75-sala-atual-escada.png` ·
+a copa: `renders/78-copa-medida-certa.png` · foto × 3D: `renders/67-conferencia-foto-x-3d.jpg`
 
 ---
 
@@ -54,7 +55,7 @@ Tudo reversível — é casa alugada, não tem obra.
 | Cômodo | Dose | Render |
 |---|---|---|
 | **Estúdio** | preto nas 4 paredes até 2,10 | `renders/61-estudio-black-nouveau.png` |
-| **Sala** | preto **só onde hoje é terracota** (até 1,56), o creme fica, friso de latão em cima da divisa que já existe, corrimão envelopado em latão | `renders/72-sala-black-nouveau.png` (antes e depois: `renders/77-sala-antes-depois.png`) |
+| **Sala** | preto **só onde hoje é terracota** (até 1,56), o creme fica, friso de latão em cima da divisa que já existe, corrimão envelopado em latão | `renders/72-sala-black-nouveau.png` · antes e depois, três ângulos: `renders/77-sala-antes-depois.png`, `renders/79-sala-antes-depois-para-a-copa.png`, `renders/80-sala-antes-depois-escada.png` |
 | **Quarto** | preto **só** na parede da cabeceira | `renders/63-quarto-black-nouveau.png` |
 
 Projeto executável com orçamento: **`projeto/BLACK-NOUVEAU.md`**

@@ -1,6 +1,6 @@
 # Black Nouveau da sala e o interruptor estado(atual / nouveau) (87 -> 88)
 # Roda dentro do Blender, em cima da revisao 87 do projeto. Fica aqui como registro:
-# o arquivo casa-nova-rev90.blend ja tem tudo isto aplicado.
+# o arquivo casa-nova.blend ja tem tudo isto aplicado.
 
 import bpy
 exec(bpy.data.texts['CASA_lib'].as_string(), globals())

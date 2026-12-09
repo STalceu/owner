@@ -1,6 +1,6 @@
 # Casca nova da sala e da copa em cima das medidas de foto (revisao 85 -> 86)
 # Roda dentro do Blender, em cima da revisao 85 do projeto. Fica aqui como registro:
-# o arquivo casa-nova-rev90.blend ja tem tudo isto aplicado.
+# o arquivo casa-nova.blend ja tem tudo isto aplicado.
 
 import bpy
 LIB = r'''

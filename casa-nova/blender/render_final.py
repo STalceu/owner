@@ -3,21 +3,21 @@ Render final da casa nova em Cycles, na GPU.
 
 Precisa so do Blender 5.2 ou mais novo e deste arquivo. Nao baixa nem instala nada.
 
-Na pasta onde estao este script e o casa-nova-rev90.blend:
+Na pasta onde estao este script e o casa-nova.blend:
 
-  blender casa-nova-rev90.blend -b -P render_final.py -- --teste
+  blender casa-nova.blend -b -P render_final.py -- --teste
       teste rapido (960 px, 64 amostras) so pra ver se a placa esta sendo usada
 
-  blender casa-nova-rev90.blend -b -P render_final.py
+  blender casa-nova.blend -b -P render_final.py
       a sala inteira: 3 cameras x antes e depois, mais a copa (7 imagens, 3000 px)
 
-  blender casa-nova-rev90.blend -b -P render_final.py -- --cam CAM_sala_b --estado nouveau
+  blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --estado nouveau
       uma imagem so
 
-  blender casa-nova-rev90.blend -b -P render_final.py -- --lista tudo
+  blender casa-nova.blend -b -P render_final.py -- --lista tudo
       todas as cameras da casa (sala nos dois estados)
 
-  blender casa-nova-rev90.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 1E5A33
+  blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 1E5A33
       testa outra tinta no barrado da sala (cor em hexadecimal, sem o #)
 
 Opcoes: --largura 3000  --amostras 1500  --ruido 0.01  --exposicao 0.0
@@ -87,7 +87,7 @@ def testar_tinta(op):
     if op.cima:
         nos["BICOLOR"].inputs[7].default_value = cor_hex(op.cima)
         teto = bpy.data.materials.get("SAL_teto")
-        if teto is not None and teto.use_nodes:
+        if teto is not None and teto.node_tree is not None:
             for no in teto.node_tree.nodes:
                 if no.type == "BSDF_PRINCIPLED" and not no.inputs["Base Color"].is_linked:
                     no.inputs["Base Color"].default_value = cor_hex(op.cima)
@@ -201,7 +201,7 @@ def acertar_luzes(biblioteca, op):
     vidro_sombra = biblioteca.get("vidro_sombra")
     for nome in VIDROS_DE_JANELA:
         m = bpy.data.materials.get(nome)
-        if m is None or not m.use_nodes or vidro_sombra is None:
+        if m is None or m.node_tree is None or vidro_sombra is None:
             continue
         if m.node_tree.nodes.get("SOMBRA_MIX") is None:
             vidro_sombra(m)
@@ -235,7 +235,7 @@ def main():
 
     texto = bpy.data.texts.get("CASA_lib")
     if texto is None:
-        raise SystemExit("Este script roda em cima do casa-nova-rev90.blend (falta o bloco CASA_lib).")
+        raise SystemExit("Este script roda em cima do casa-nova.blend (falta o bloco CASA_lib).")
     biblioteca = {}
     exec(texto.as_string(), biblioteca)
     estado = biblioteca["estado"]

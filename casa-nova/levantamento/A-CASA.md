@@ -92,8 +92,10 @@ Ambiente de passagem que eu não tinha catalogado — o Alceu apontou. É daqui 
   - Caixilho branco de correr, **2 folhas**, montante no meio
   - Peitoril de granito claro, com pingadeira do lado de fora
 - **Posição da mesa (como o Alceu deixou):** encostada na parede da janela, com a ponta
-  praticamente no canto da sala. Centro da mesa 0,29 m deslocado do centro da janela,
-  para o lado da sala. Sobram 7 cm até o canto da sala e 54 cm até o da cozinha.
+  praticamente no canto da sala. Centro da mesa 0,34 m deslocado do centro da janela,
+  para o lado da sala. Sobram 7 cm até o canto da sala e 75 cm até a parede da cozinha.
+  Entre a mesa e a pedra ficam 1,21 m de passagem (conta refeita em 09/12 com a copa de
+  2,05 m de largura).
 - **Fora da janela:** beiral de telha cerâmica com **caibro aparente** logo acima,
   mangueira, crótons de folha rosa e verde perto da janela, e a **cidade lá embaixo** —
   a casa está no alto de um morro. Não é muro com arbusto, como eu tinha modelado.

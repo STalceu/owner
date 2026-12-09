@@ -1,6 +1,6 @@
 # TV de frente pro sofa, abajur no canto, verde do teste de tinta (89 -> 90)
 # Roda dentro do Blender, em cima da revisao 89 do projeto. Fica aqui como registro:
-# o arquivo casa-nova-rev90.blend ja tem tudo isto aplicado.
+# o arquivo casa-nova.blend ja tem tudo isto aplicado.
 
 import bpy
 exec(bpy.data.texts['CASA_lib'].as_string(), globals())

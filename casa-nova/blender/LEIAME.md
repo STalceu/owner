@@ -7,9 +7,9 @@ CPU. A imagem final sai aqui.
 
 | Arquivo | O que é |
 |---|---|
-| `casa-nova-rev90.blend` | a casa inteira (971 objetos), salva no **Blender 5.2** |
+| `casa-nova.blend` | a casa inteira (971 objetos), revisão 91 da nuvem, salva no **Blender 5.2** |
 | `render_final.py` | liga o Cycles na GPU e renderiza a sala antes e depois |
-| `construcao/` | os 5 scripts que montaram a sala e a copa em 09/12 (registro, não precisa rodar) |
+| `construcao/` | os 6 scripts que montaram a sala e a copa em 09/12 (registro, não precisa rodar) |
 
 ## O que precisa no seu PC
 
@@ -26,14 +26,14 @@ Abre o terminal na pasta `blender/` e roda, nesta ordem:
 primeira linha do resultado tem que dizer `OPTIX: ... RTX 3070`.
 
 ```
-blender casa-nova-rev90.blend -b -P render_final.py -- --teste --cam CAM_sala_b
+blender casa-nova.blend -b -P render_final.py -- --teste --cam CAM_sala_b
 ```
 
 **2. A sala inteira**: 3 câmeras × antes e depois, mais a copa. São 7 imagens de
 3000 × 2000.
 
 ```
-blender casa-nova-rev90.blend -b -P render_final.py
+blender casa-nova.blend -b -P render_final.py
 ```
 
 As imagens caem em `blender/render-final/`. No fim o script lista o tempo de cada uma.
@@ -48,31 +48,35 @@ O barrado da sala, a parte de cima e a altura da divisa trocam por linha de coma
 A cor vai em hexadecimal, sem o `#`:
 
 ```
-blender casa-nova-rev90.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 1E5A33
-blender casa-nova-rev90.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 16130F --cima EAE2D4
-blender casa-nova-rev90.blend -b -P render_final.py -- --cam CAM_sala_b --estado atual --barrado ABD98F
+blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 1E5A33
+blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 16130F --cima EAE2D4
+blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --estado atual --barrado ABD98F
 ```
 
 O terceiro exemplo pinta o barrado inteiro com o verde do teste que já está na parede,
 mantendo os móveis de hoje.
 
-Dentro do Blender (aba Scripting) é a mesma coisa:
+Dentro do Blender (aba Scripting) é a mesma coisa, com a cor em hexadecimal:
 
 ```python
+import bpy
 exec(bpy.data.texts['CASA_lib'].as_string(), globals())
-estado('nouveau')            # ou estado('atual')
-no = bpy.data.materials['SAL_bicolor'].node_tree.nodes
-no['BICOLOR'].inputs[6].default_value = (0.008, 0.007, 0.005, 1)   # barrado (cor linear)
-no['BICOLOR'].inputs[7].default_value = (0.80, 0.69, 0.55, 1)      # parte de cima
-no['CORTE'].inputs[1].default_value = 1.56                          # altura da divisa
+estado('nouveau')              # ou estado('atual'): troca os móveis e a tinta de uma vez
+tinta(baixo='1E5A33')          # só o barrado
+tinta(cima='EAE2D4')           # parte de cima e teto
+tinta(linha=1.20)              # altura da divisa, em metros
 ```
+
+O `estado()` repõe a cor do barrado daquele estado, então chama o `tinta()` depois dele.
+Pra ver a cor na hora, liga a vista renderizada (tecla Z, opção Rendered) com a câmera
+`CAM_sala_b`, que já vem ativa no arquivo.
 
 ## Câmeras da sala
 
 | Câmera | De onde olha |
 |---|---|
 | `CAM_sala_b` | do vão da copa pra parede do fundo: espelho, console, porta âmbar (a vista principal) |
-| `CAM_sala_a` | do canto do fundo pra copa e pra janela: sofá, cortina, mesa ao fundo |
+| `CAM_sala_a` | da parede do fundo pra copa e pra janela: sofá, cortina, mesa ao fundo |
 | `CAM_sala_c` | do outro canto do fundo pra escada: aparador, TV, corrimão |
 | `CAM_copa_a` | da sala pra copa, do ponto da sua foto |
 | `CAM_foto_P1`, `CAM_foto_L09`, `CAM_foto_L11` | os pontos exatos de três fotos suas, pra comparar foto × 3D |

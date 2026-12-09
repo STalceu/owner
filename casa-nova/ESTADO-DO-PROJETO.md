@@ -1,7 +1,7 @@
 # Estado do projeto — maquete 3D da casa nº 10
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão atual:** 90 · **Créditos gastos: 0**
+**Revisão atual:** 91 · **Créditos gastos: 0**
 **Atualizado:** 09/12/2026
 
 > ⚠️ **Tudo o que este diário diz sobre a geometria da sala e da copa antes de 09/12 foi
@@ -810,7 +810,7 @@ errado pra procurar.
 
 ## Rodada 09/12 — a sala estava errada: medição por foto calibrada e reconstrução
 
-Revisões 85 → 90.
+Revisões 85 → 91.
 
 ### O erro
 
@@ -856,11 +856,13 @@ O que fechou sem forçar: a parede da janela em três fotos independentes (2,565
 | 88 | Black Nouveau da sala em cima da casca certa, 92 objetos `SNV_` |
 | 89 | ajuste depois do primeiro render em Cycles: película da janela removida, almofadas refeitas, abajur e LED em 2700 K, sofá sem véu cinza |
 | 90 | TV 34 cm pro lado da escada (mais de frente pro sofá), abajur no canto, verde do teste igual ao da foto de dia |
+| 91 | câmera `CAM_sala_a` tirada de trás do abajur, `CAM_sala_b` como câmera ativa do arquivo, almofadas mais cheias, sofá com menos véu, função `tinta()` na `CASA_lib` |
 
 **Conferência:** render do ponto de vista das fotos P1, L09 e L11, com as arestas do
 render desenhadas em cima da foto. Paredes, linha da pintura, vão, quina da pedra, janela
 da copa, escada, corrimão, balaústres e as duas aberturas da sala caem no lugar.
-Ver `renders/67-conferencia-foto-x-3d.jpg`.
+Ver `renders/67-conferencia-foto-x-3d.jpg` (a foto P1, refeita na revisão 91 já com o sofá,
+a estante e o interfone de hoje).
 
 ### O interruptor antes/depois
 
@@ -875,7 +877,15 @@ estado('nouveau')   # o projeto: barrado preto, friso, chicotes, móveis, corrim
 
 Prefixo `SNV_` = só existe no Nouveau. Prefixo `ATU_` = só existe no estado atual.
 O sofá `SOF_` existe nos dois e anda 12 cm pra frente no Nouveau.
-O estado salvo na revisão 90 é o **nouveau**.
+O estado salvo na revisão 91 é o **nouveau**.
+
+Teste de tinta, na mesma biblioteca (cor em hexadecimal, sempre **depois** do `estado()`):
+
+```python
+tinta(baixo='1E5A33')    # barrado
+tinta(cima='EAE2D4')     # parte de cima e teto
+tinta(linha=1.20)        # altura da divisa, em metros
+```
 
 ### O que o render mostrou sobre o projeto
 

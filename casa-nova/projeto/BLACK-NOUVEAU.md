@@ -241,7 +241,7 @@ a sala porque é o que visita vê, o quarto por último porque é o mais barato 
 
 ## O que já está no 3D
 
-Os três cômodos estão montados no Blender na nuvem, na revisão 90, **com zero crédito gasto**.
+Os três cômodos estão montados no Blender na nuvem, na revisão 91, **com zero crédito gasto**.
 Dá pra girar a câmera e mudar cor antes de comprar lata. O arquivo e o script de render
 final estão em `blender/` (ver `blender/LEIAME.md`).
 
@@ -249,7 +249,7 @@ final estão em `blender/` (ver `blender/LEIAME.md`).
 |---|---|---|
 | Estúdio | `renders/61-estudio-black-nouveau.png` | preto até 2,10 + osso + friso, 3 chicotes, vitral âmbar na verga com 3 discos, mesa de trabalho com monitores, cadeira Thonet, aparador, pendente de cúpula âmbar, cortina de veludo |
 | Estúdio, parede dos painéis | `renders/66-estudio-paineis-acusticos.png` | os 3 painéis acústicos de feltro verde com moldura de latão, o aparador e a porta do banheiro |
-| **Sala, antes e depois** | `renders/77-sala-antes-depois.png` | a mesma câmera nos dois estados, na sala de medida certa |
+| **Sala, antes e depois** | `renders/77-sala-antes-depois.png` · `79-sala-antes-depois-para-a-copa.png` · `80-sala-antes-depois-escada.png` | três câmeras, cada uma nos dois estados, na sala de medida certa |
 | Sala | `renders/72-sala-black-nouveau.png` | barrado preto até 1,56 + creme que já existe + friso de latão, 4 chicotes pretos com sementes de latão, espelho redondo sobre console, aparador com TV e abajur âmbar, tapete, mesa oval, o sofá preto que já está lá com 3 almofadas, porta de entrada âmbar intacta |
 | Sala, olhando pra copa | `renders/74-sala-black-nouveau-para-a-copa.png` | sofá embaixo da janela, cortina de veludo de um pano só, varão de latão, a copa com a mesa de mogno ao fundo |
 | Sala, a escada | `renders/76-sala-black-nouveau-escada.png` | os 4 degraus de pedra clara como estão, corrimão envelopado em latão sobre balaústres pretos, aparador e TV dentro da faixa preta |
