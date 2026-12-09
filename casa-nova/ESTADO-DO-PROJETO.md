@@ -1,7 +1,7 @@
 # Estado do projeto — maquete 3D da casa nº 10
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão atual:** 91 · **Créditos gastos: 0**
+**Revisão atual:** 92 · **Créditos gastos: 0**
 **Atualizado:** 09/12/2026
 
 > ⚠️ **Tudo o que este diário diz sobre a geometria da sala e da copa antes de 09/12 foi
@@ -810,7 +810,7 @@ errado pra procurar.
 
 ## Rodada 09/12 — a sala estava errada: medição por foto calibrada e reconstrução
 
-Revisões 85 → 91.
+Revisões 85 → 92.
 
 ### O erro
 
@@ -857,6 +857,7 @@ O que fechou sem forçar: a parede da janela em três fotos independentes (2,565
 | 89 | ajuste depois do primeiro render em Cycles: película da janela removida, almofadas refeitas, abajur e LED em 2700 K, sofá sem véu cinza |
 | 90 | TV 34 cm pro lado da escada (mais de frente pro sofá), abajur no canto, verde do teste igual ao da foto de dia |
 | 91 | câmera `CAM_sala_a` tirada de trás do abajur, `CAM_sala_b` como câmera ativa do arquivo, almofadas mais cheias, sofá com menos véu, função `tinta()` na `CASA_lib` |
+| 92 | `tinta(linha=…)` leva junto o friso de latão, os chicotes e as sementes (antes o friso ficava parado em 1,56). Nada visível muda: os renders 67 e 71 a 80 são da revisão 91 e continuam valendo |
 
 **Conferência:** render do ponto de vista das fotos P1, L09 e L11, com as arestas do
 render desenhadas em cima da foto. Paredes, linha da pintura, vão, quina da pedra, janela
@@ -877,22 +878,25 @@ estado('nouveau')   # o projeto: barrado preto, friso, chicotes, móveis, corrim
 
 Prefixo `SNV_` = só existe no Nouveau. Prefixo `ATU_` = só existe no estado atual.
 O sofá `SOF_` existe nos dois e anda 12 cm pra frente no Nouveau.
-O estado salvo na revisão 91 é o **nouveau**.
+O estado salvo na revisão 92 é o **nouveau**.
 
 Teste de tinta, na mesma biblioteca (cor em hexadecimal, sempre **depois** do `estado()`):
 
 ```python
 tinta(baixo='1E5A33')    # barrado
 tinta(cima='EAE2D4')     # parte de cima e teto
-tinta(linha=1.20)        # altura da divisa, em metros
+tinta(linha=1.20)        # altura da divisa, em metros (o friso e os chicotes vão junto)
+tinta(linha=1.56)        # volta pra divisa que existe na casa
 ```
 
 ### O que o render mostrou sobre o projeto
 
-- **O barrado preto tira luz.** Medido no par final, com a mesma luz de dia e a mesma
-  exposição, a parte clara das paredes e o teto ficam **10 a 15% mais escuros** que com o
-  terracota, já com o abajur e a fita de LED acesos. Com a película âmbar na faixa de cima
-  da janela a perda passava de 25%: por isso a janela **não** leva película.
+- **O barrado preto tira luz.** Medido nos pares finais da revisão 91 (câmeras B e A, sete
+  regiões de parede clara e teto, luminância linear), com a mesma luz de dia e a mesma
+  exposição: **13% mais escuro em média**, de 3% na parede que recebe a janela de frente a
+  19–22% no teto e nos cantos que só têm luz rebatida, já com o abajur e a fita de LED
+  acesos. Com a película âmbar na faixa de cima da janela a perda passava de 25%: por isso
+  a janela **não** leva película.
 - **O vitral da sala já existe: é a porta de entrada.** A película âmbar na janela, que eu
   tinha posto, competia com ela. Saiu.
 - **O corrimão envelopado em latão** aparece em primeiro plano de quem entra pela copa.

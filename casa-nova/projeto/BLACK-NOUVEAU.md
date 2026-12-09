@@ -184,10 +184,12 @@ frente do sofá e o aparador sobram 1,69 m; a mesa baixa oval deixa 53 cm de um 
 fundo, e varre o canto. O console fica a mais de 45 cm do arco da folha.
 
 **Nota de luz:** preto come luz. No render, com a mesma luz de dia e a mesma exposição, a
-parte clara das paredes e o teto ficam **10 a 15% mais escuros** que hoje, já com o abajur
-e a fita de LED acesos. É por isso que o creme de cima fica, que a janela não leva
-película e que o abajur e a fita não são opcionais. Com película âmbar na faixa de cima
-da janela a perda passava de 25%.
+parte clara das paredes e o teto ficam **em média 13% mais escuros** que hoje, já com o
+abajur e a fita de LED acesos. Não é igual em todo lugar: a parede que recebe a janela
+de frente perde 3%, o teto e os cantos que vivem de luz rebatida perdem perto de 20%.
+É por isso que o creme de cima fica, que a janela não leva película e que o abajur e a
+fita não são opcionais. Com película âmbar na faixa de cima da janela a perda passava
+de 25%.
 
 **A TV fica 34 cm deslocada pro lado da escada**, que é onde ela fica mais de frente pro
 sofá, e o abajur vai pra ponta do aparador que dá no canto.
@@ -241,7 +243,7 @@ a sala porque é o que visita vê, o quarto por último porque é o mais barato 
 
 ## O que já está no 3D
 
-Os três cômodos estão montados no Blender na nuvem, na revisão 91, **com zero crédito gasto**.
+Os três cômodos estão montados no Blender na nuvem, na revisão 92, **com zero crédito gasto**.
 Dá pra girar a câmera e mudar cor antes de comprar lata. O arquivo e o script de render
 final estão em `blender/` (ver `blender/LEIAME.md`).
 

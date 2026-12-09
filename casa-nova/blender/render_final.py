@@ -40,6 +40,8 @@ SALA = [
 ]
 SUFIXO_FALSAS = ("_reb", "_piso", "_teto", "_rebote")
 VIDROS_DE_JANELA = ("EST_vidro", "EST_vidro_marrom")
+LINHA_BASE = 1.56  # altura da divisa da pintura que existe na sala
+SEGUEM_A_LINHA = ("SNV_friso", "SNV_chic_", "SNV_sem_")  # friso de latao, chicotes, sementes
 
 
 def ler_opcoes():
@@ -93,6 +95,10 @@ def testar_tinta(op):
                     no.inputs["Base Color"].default_value = cor_hex(op.cima)
     if op.linha:
         nos["CORTE"].inputs[1].default_value = op.linha
+        # o que nasce da divisa sobe ou desce junto com ela
+        for o in bpy.data.objects:
+            if o.name.startswith(SEGUEM_A_LINHA):
+                o.location.z = op.linha - LINHA_BASE
 
 
 def tenta(obj, prop, valor):

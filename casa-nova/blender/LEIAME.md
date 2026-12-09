@@ -7,9 +7,9 @@ CPU. A imagem final sai aqui.
 
 | Arquivo | O que é |
 |---|---|
-| `casa-nova.blend` | a casa inteira (971 objetos), revisão 91 da nuvem, salva no **Blender 5.2** |
+| `casa-nova.blend` | a casa inteira (971 objetos), revisão 92 da nuvem, salva no **Blender 5.2** |
 | `render_final.py` | liga o Cycles na GPU e renderiza a sala antes e depois |
-| `construcao/` | os 6 scripts que montaram a sala e a copa em 09/12 (registro, não precisa rodar) |
+| `construcao/` | os 7 scripts que montaram a sala e a copa em 09/12 (registro, não precisa rodar) |
 
 ## O que precisa no seu PC
 
@@ -51,10 +51,15 @@ A cor vai em hexadecimal, sem o `#`:
 blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 1E5A33
 blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 16130F --cima EAE2D4
 blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --estado atual --barrado ABD98F
+blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 1E5A33 --linha 1.20
 ```
 
 O terceiro exemplo pinta o barrado inteiro com o verde do teste que já está na parede,
-mantendo os móveis de hoje.
+mantendo os móveis de hoje. O quarto baixa a divisa pra 1,20 m com barrado verde-garrafa:
+a prévia dele está em `../renders/81-teste-de-tinta-exemplo.png`.
+
+Cada teste sai com a cor no nome do arquivo (`01-sala_b-nouveau-b1E5A33-l1.2.png`), então
+dá pra rodar vários e comparar depois.
 
 Dentro do Blender (aba Scripting) é a mesma coisa, com a cor em hexadecimal:
 
@@ -68,6 +73,8 @@ tinta(linha=1.20)              # altura da divisa, em metros
 ```
 
 O `estado()` repõe a cor do barrado daquele estado, então chama o `tinta()` depois dele.
+Mudar a divisa leva junto o friso de latão e os chicotes, que nascem dela; o espelho e os
+móveis ficam onde estão. `tinta(linha=1.56)` devolve a divisa pra altura que existe na casa.
 Pra ver a cor na hora, liga a vista renderizada (tecla Z, opção Rendered) com a câmera
 `CAM_sala_b`, que já vem ativa no arquivo.
 

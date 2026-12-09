@@ -1,7 +1,7 @@
 # Panorama — maquete 3D da casa nova
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão 91** · **créditos gastos: 0** · atualizado 09/12/2026
+**Revisão 92** · **créditos gastos: 0** · atualizado 09/12/2026
 
 Para que serve: testar cor de parede, papel de parede e móvel **antes de gastar dinheiro**.
 Tudo modelado em Blender, sem IA. O render final sai na sua RTX 3070.
@@ -178,7 +178,7 @@ Detalhes em [`levantamento/FICHA-DE-MEDIDAS.md`](levantamento/FICHA-DE-MEDIDAS.m
 | `levantamento/MEDICAO-SALA-COPA.md` | **a medição da sala e da copa pelas fotos, com a planta cotada** |
 | `levantamento/FICHA-DE-MEDIDAS.md` | o que medir com a trena |
 | `projeto/BLACK-NOUVEAU.md` | o projeto de interiores executável, com orçamento por cômodo |
-| `blender/` | o kit pro render final na sua RTX 3070 |
+| `blender/` | o kit pro render final na sua RTX 3070, com teste de tinta por linha de comando (exemplo: `renders/81-teste-de-tinta-exemplo.png`) |
 | `levantamento/DOSSIE-FOTOS.md` | leitura das 16 fotos |
 | `levantamento/DOSSIE-VIDEOS.md` | leitura dos vídeos |
 | `renders/` | imagens em ordem cronológica · a 55 é a elevação com as cotas da mesa × janela · **as de 50 a 65 que mostram sala ou copa são da geometria antiga**; valem as de 70 em diante |
