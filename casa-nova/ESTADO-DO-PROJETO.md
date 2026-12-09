@@ -1,8 +1,12 @@
 # Estado do projeto — maquete 3D da casa nº 10
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão atual:** 43 · **Créditos gastos: 0**
-**Atualizado:** 06/12/2026
+**Revisão atual:** 90 · **Créditos gastos: 0**
+**Atualizado:** 09/12/2026
+
+> ⚠️ **Tudo o que este diário diz sobre a geometria da sala e da copa antes de 09/12 foi
+> substituído.** A sala não tem 4,60 × 3,80: tem **3,29 × 3,65** com teto inclinado. Ver a
+> rodada de 09/12 no fim do arquivo e [`levantamento/MEDICAO-SALA-COPA.md`](levantamento/MEDICAO-SALA-COPA.md).
 
 > **Leia primeiro:** o resumo do estado de cada cômodo está em
 > [`PANORAMA.md`](PANORAMA.md). Este arquivo é o diário técnico, em ordem cronológica.
@@ -801,3 +805,104 @@ errado pra procurar.
 - 🔴 **Confirmar o pé-direito de 2,97** numa medida na sala.
 - As outras 6 medidas da `FICHA-DE-MEDIDAS.md`, e a orientação solar de cada janela.
 - Ventilador de teto da sala.
+
+---
+
+## Rodada 09/12 — a sala estava errada: medição por foto calibrada e reconstrução
+
+Revisões 85 → 90.
+
+### O erro
+
+A sala estava no modelo com **3,79 × 4,60 m e teto reto de 2,97**. O 4,60 vinha de uma
+estimativa de vídeo de 04/12 e nunca foi medido; o 2,97 era da copa. Com as duas fotos
+noturnas de 08/12 lado a lado com o render, a escada não fechava com o vão. Em vez de
+empurrar parede no olho, medi.
+
+### O método
+
+Cinco fotos do Galaxy S25 tratadas como câmera calibrada:
+
+1. Segmentos de reta → três pontos de fuga → rotação da câmera por mínimos quadrados.
+2. Posição da câmera pela régua do vão sala ↔ copa.
+3. Cada ponto medido é um raio da câmera cortando um plano conhecido.
+4. Foco da câmera principal: 2650 px em 4000 px. Duas fontes independentes concordam
+   (sensor e o piso da foto L11, que só fica quadrado nesse valor).
+
+O que fechou sem forçar: a parede da janela em três fotos independentes (2,565 · 2,58 ·
+2,58), a linha da pintura em quatro (1,555 a 1,57), o ventilador triangulado por duas
+(4 cm entre os raios), o piso quadrado (61,3 × 61,4).
+
+### O que mudou
+
+| | antes | medido |
+|---|---|---|
+| Sala | 3,79 × 4,60, teto 2,97 | **3,29 × 3,65**, teto inclinado **3,71 → 2,88** |
+| Linha da pintura | 1,18 | **1,56** |
+| Janela da sala | 1,50 | **1,35 × 1,43**, peitoril 0,985 |
+| Porta de entrada | em outra parede | **mesma parede da janela**, 0,71 × 2,01, abre pra dentro |
+| Escada | 3 degraus no meio da parede | **4 espelhos de 17,25 cm no canto**, 0,86 de largura, corrimão de tubo sobre 3 balaústres |
+| Vão sala ↔ copa | 1,60 × 2,20 | **1,85 × 2,08** |
+| Copa | 2,22 × 2,22 | **2,05 × 2,22** |
+| Passagem da cozinha | com dente e porta entreaberta | **colada na pedra, sem porta** |
+| Luz | pendente e plafon | **ventilador de teto com globo**, na sala e na copa |
+
+### Como foi reconstruído
+
+| Revisão | O quê |
+|---|---|
+| 86 | casca nova da sala e da copa em cima das medidas: paredes, teto inclinado, vãos, escada, corrimão, piso de 61,4 cm contínuo |
+| 87 | 147 objetos do que existe lá: janela de correr com grade de losango, porta de entrada com vidro âmbar e grade, interfone com fio, campainha, tomadas, dois ventiladores, sofá preto, estante, o teste de tinta verde, cozinha ao fundo (bancada, janela, porta dos fundos) |
+| 88 | Black Nouveau da sala em cima da casca certa, 92 objetos `SNV_` |
+| 89 | ajuste depois do primeiro render em Cycles: película da janela removida, almofadas refeitas, abajur e LED em 2700 K, sofá sem véu cinza |
+| 90 | TV 34 cm pro lado da escada (mais de frente pro sofá), abajur no canto, verde do teste igual ao da foto de dia |
+
+**Conferência:** render do ponto de vista das fotos P1, L09 e L11, com as arestas do
+render desenhadas em cima da foto. Paredes, linha da pintura, vão, quina da pedra, janela
+da copa, escada, corrimão, balaústres e as duas aberturas da sala caem no lugar.
+Ver `renders/67-conferencia-foto-x-3d.jpg`.
+
+### O interruptor antes/depois
+
+A sala tem dois estados no mesmo arquivo, trocados por uma função guardada na própria cena
+(bloco de texto `CASA_lib`):
+
+```python
+exec(bpy.data.texts['CASA_lib'].as_string(), globals())
+estado('atual')     # como está hoje: terracota, corrimão branco, estante, teste verde
+estado('nouveau')   # o projeto: barrado preto, friso, chicotes, móveis, corrimão latão
+```
+
+Prefixo `SNV_` = só existe no Nouveau. Prefixo `ATU_` = só existe no estado atual.
+O sofá `SOF_` existe nos dois e anda 12 cm pra frente no Nouveau.
+O estado salvo na revisão 90 é o **nouveau**.
+
+### O que o render mostrou sobre o projeto
+
+- **O barrado preto tira luz.** Medido no par final, com a mesma luz de dia e a mesma
+  exposição, a parte clara das paredes e o teto ficam **10 a 15% mais escuros** que com o
+  terracota, já com o abajur e a fita de LED acesos. Com a película âmbar na faixa de cima
+  da janela a perda passava de 25%: por isso a janela **não** leva película.
+- **O vitral da sala já existe: é a porta de entrada.** A película âmbar na janela, que eu
+  tinha posto, competia com ela. Saiu.
+- **O corrimão envelopado em latão** aparece em primeiro plano de quem entra pela copa.
+  É o gesto mais barato da sala (R$ 40 a 90).
+
+### Três coisas que aprendi sobre a ferramenta
+
+1. **EEVEE ficou lento demais** com 970 objetos: 960 × 640 com 8 amostras levou 202 e 290 s,
+   no limite de 300 s por operação. **Cycles com tempo fixo** (`render_c`, 95 a 170 s,
+   denoise) é previsível e mais fiel.
+2. **Operação na fila expira em ~8 min.** No máximo dois renders na fila por vez.
+3. `bound_box` de objeto **não atualiza** depois de mexer nos vértices dentro do mesmo
+   script. Pra conferir posição depois de deslocar malha, ler os vértices.
+
+### Ainda em aberto
+
+- 🔴 **Largura do vão sala ↔ copa** com trena (hoje 1,85). É a régua de tudo.
+- 🔴 Largura da copa (2,05), comprimento da sala (3,65), teto nos quatro cantos, janela (1,35).
+- Estúdio e quarto continuam em estimativa de ±15%.
+- Sofá e estante com tamanho estimado pela foto.
+- A cozinha ao fundo é esquemática.
+- O teste de tinta verde foi modelado só no trecho que aparece na foto de 05/12.
+- Orientação solar: o ângulo do sol ainda é escolha estética.

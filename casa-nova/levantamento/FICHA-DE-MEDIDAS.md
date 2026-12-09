@@ -87,6 +87,8 @@ A planta baixa, quando chegar, serve pra **conferir** o que foi medido e fechar 
 
 ## 🔴 AS 7 MEDIDAS QUE DESTRAVAM O MODELO INTEIRO (05/12, noite)
 
+> **Substituída em 09/12:** ver a atualização no fim desta ficha.
+
 Depois que o Alceu mediu a área entre sala e cozinha (2,22 × 2,22 × 2,97), ficou claro que
 **aquele é o único cômodo com medida de verdade**. Sala, estúdio e quarto continuam com
 estimativa de foto (±15%) — inclusive o pé-direito, que eu tinha chutado em 2,75 na sala e
@@ -128,3 +130,37 @@ Fita do **peitoril até o topo do vão** da janela da copa. Modelei 1,30 m.
 Se der outra coisa, me manda o número que eu corrijo o 3D.
 
 As outras 7 medidas da lista acima continuam valendo.
+
+---
+
+## Atualização 09/12/2026 — sala e copa medidas pelas fotos
+
+Tratei cinco fotos suas como câmera calibrada (pontos de fuga, régua do vão, piso de
+61 cm) e medi a sala e a copa inteiras. Precisão **±3%**. A lista de cima mudou:
+
+| O que era pendente | Como ficou |
+|---|---|
+| Piso ao teto na sala | ✅ pela foto: teto **inclinado, 3,71 m** na parede da escada e **2,88 m** na parede da janela |
+| Sala — parede da janela | ✅ pela foto: **3,65 m** (faixa 3,55 a 3,70) |
+| Sala — parede perpendicular | ✅ pela foto: **3,29 m** |
+| Altura da janela da copa | ✅ pela foto tirada da sala: **1,30 m** (verga a 2,28) |
+| Largura da abertura pra sala | ✅ pela foto: **1,85 × 2,08** (eu tinha 1,60 × 2,20) |
+| Largura da copa | corrigida: **2,05 m** da pedra até a parede da janela (eu supunha 2,22) |
+
+### O que a trena ainda resolve, em ordem
+
+| # | Medida | Hoje no modelo | Por quê |
+|---|---|---|---|
+| 1 | **Largura do vão sala ↔ copa** | 1,85 | É a régua de todas as outras. Se der 1,80 ou 1,90, a sala e a copa inteiras escalam junto |
+| 2 | Largura da copa (pedra até a parede da janela) | 2,05 | Define a passagem ao lado da mesa |
+| 3 | Comprimento da sala (parede do vão até a parede do fundo) | 3,65 | É a medida de foto com mais folga |
+| 4 | Teto da sala nos quatro cantos | 3,71 / 2,88 | Só o lado do vão foi medido direto |
+| 5 | Largura da janela da sala | 1,35 | Pra cortina e varão |
+| 6 | Estúdio — parede com a janela | 3,40 | Ainda estimativa de ±15% |
+| 7 | Estúdio — parede perpendicular | 3,60 | idem |
+| 8 | Quarto — parede com a janela | 3,20 | idem |
+| 9 | Quarto — parede perpendicular | 3,40 | idem |
+| 10 | Piso ao teto no estúdio ou no quarto | 2,97 | O número é da copa; nos quartos é emprestado |
+
+A planta cotada com todos os números está em
+[`MEDICAO-SALA-COPA.md`](MEDICAO-SALA-COPA.md).

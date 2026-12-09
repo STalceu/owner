@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+casa-nova/blender/render-final/
+*.blend1

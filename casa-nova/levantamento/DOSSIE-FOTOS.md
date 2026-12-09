@@ -88,12 +88,16 @@ Quarto com banheiro privativo. O mais bem documentado: tenho 3 ângulos.
 - **Escada com corrimão branco**
 - Pórtico de viga largo
 - **Estimativa: ≈ 3,60 x 4,20 m**
+- **Medido em 09/12 (foto calibrada, ±3%): 3,29 × 3,65 m, teto inclinado de 3,71 a 2,88 m.**
+  O "pórtico de viga largo" é o vão de 1,85 × 2,08 pra copa. Ver `MEDICAO-SALA-COPA.md`
 
 ### G — Hall da escada / jantar + cozinha (fotos 11, 16)
 - **Parede inteira em revestimento de pedra (canjiquinha / mosaico bege-marrom)** — o outro ponto forte da casa
 - Passagem pra cozinha: bancada branca com **tampo preto**, janela com grade
 - Interfone na parede
 - **Estimativa: ≈ 3,00 x 3,60 m**
+- **Medido em 09/12: a copa tem 2,05 × 2,22 × 2,97 m.** O interfone fica do lado da sala,
+  na parede do vão. Ver `MEDICAO-SALA-COPA.md`
 
 ### H — Corredor dos quartos (fotos 14, 15)
 - Piso bege diagonal, portas brancas de madeira, distribui pro banheiro e pros quartos
