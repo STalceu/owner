@@ -1,8 +1,8 @@
 # Estado do projeto — maquete 3D da casa nº 10
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão atual:** 92 · **Créditos gastos: 0**
-**Atualizado:** 09/12/2026
+**Revisão na nuvem:** 98 (o arquivo que vale é `blender/casa-nova.blend`) · **Créditos gastos: 0**
+**Atualizado:** 29/12/2026
 
 > ⚠️ **Tudo o que este diário diz sobre a geometria da sala e da copa antes de 09/12 foi
 > substituído.** A sala não tem 4,60 × 3,80: tem **3,29 × 3,65** com teto inclinado. Ver a
@@ -952,3 +952,12 @@ constroi_estudio({**MED, 'HE': 3.70})
 - Sala: ajustar pra 3,80 × 3,30 e teto 3,62 → 3,00, e trocar os móveis pelos das fotos novas.
 - Cozinha: 4 fotos recebidas, ainda esquemática no modelo.
 - Mesa, armário e as prateleiras que ele já tem: tamanho estimado, não medido.
+
+## 29/12/2026: chroma no estúdio e sala com as coisas de verdade
+
+- Estúdio ganhou o estado `gravacao`: tecido 3 × 5 m, sofá e cadeira fora do quadro, câmera em
+  `CAM_est_filma` (24 mm, 1,43 m) e duas figuras de 1,75 m em profundidades diferentes.
+- Armário e estante foram pro fundo. Testei também com eles na parede da porta: o tecido perde 42 cm
+  de profundidade e tapa o acesso aos dois.
+- Sala passou pras medidas de trena (3,80 de comprimento, teto de 3,62 a 3,00) com os móveis das fotos.
+- Montado e salvo no Blender 5.2 local, sem passar pela nuvem.

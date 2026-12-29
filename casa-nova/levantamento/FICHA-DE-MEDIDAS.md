@@ -185,12 +185,12 @@ A planta cotada com todos os números está em
 | Janela lateral | 1,00 × 1,30, peitoril 1,36 | foto |
 | Porta de entrada · porta do banheiro | 0,60 × 2,10 · 0,62 × 1,84 | foto |
 
-🔴 **Pé-direito do estúdio: remedir.** Com 3,70 a linha do teto sai do quadro nas fotos em que
+**Pé-direito do estúdio:** o Alceu decidiu não remedir. O modelo segue com 3,15. Com 3,70 a linha do teto sai do quadro nas fotos em que
 o canto do teto aparece; com 3,15 ela cai em cima do canto. Nenhum móvel depende disso.
 
 **Sala** (trena do Alceu)
 
-| Medida | Trena | No modelo |
+| Medida | Trena (já aplicada no 3D) | Modelo antigo |
 |---|---|---|
 | Parede da TV | 2,95 + 0,85 da porta da escada = **3,80** | 3,65 |
 | Parede à esquerda da TV | **3,30** | 3,29 |

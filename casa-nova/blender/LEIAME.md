@@ -7,8 +7,8 @@ CPU. A imagem final sai aqui.
 
 | Arquivo | O que é |
 |---|---|
-| `casa-nova.blend` | a casa inteira (1128 objetos), revisão 98 da nuvem, salva no **Blender 5.2** |
-| `render_final.py` | liga o Cycles na GPU e renderiza o estúdio, hoje e proposta |
+| `casa-nova.blend` | a casa inteira (1549 objetos), estúdio e sala nas medidas reais, salva no **Blender 5.2** |
+| `render_final.py` | liga o Cycles na GPU e renderiza o estúdio (hoje, proposta e dia de gravar) e a sala (hoje e proposta) |
 | `construcao/` | os scripts que montaram a sala, a copa e o estúdio (registro, não precisa rodar) |
 
 ## O que precisa no seu PC
@@ -29,7 +29,7 @@ primeira linha do resultado tem que dizer `OPTIX: ... RTX 3070`.
 blender casa-nova.blend -b -P render_final.py -- --teste --cam CAM_est_porta
 ```
 
-**2. O estúdio**: planta e 3 vistas de dentro, hoje e proposta. São 8 imagens de 3000 px.
+**2. O estúdio**: planta e 3 vistas de dentro, hoje e proposta, mais o dia de gravar. São 10 imagens de 3000 px.
 
 ```
 blender casa-nova.blend -b -P render_final.py
@@ -41,23 +41,30 @@ Não rodei na sua placa, então não sei o tempo; o teste do passo 1 dá a medid
 Se `blender` não for reconhecido no terminal, usa o caminho completo, por exemplo
 `"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"`.
 
+**3. A sala** (6 imagens) e **o estúdio em verde musgo**:
+
+```
+blender casa-nova.blend -b -P render_final.py -- --lista sala
+blender casa-nova.blend -b -P render_final.py -- --estado proposta --estudio musgo
+```
+
 ## Testar tinta antes de comprar
 
 O barrado da sala, a parte de cima e a altura da divisa trocam por linha de comando.
 A cor vai em hexadecimal, sem o `#`:
 
 ```
-blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 1E5A33
-blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 16130F --cima EAE2D4
-blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado ABD98F
-blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 1E5A33 --linha 1.20
+blender casa-nova.blend -b -P render_final.py -- --cam CAM_sal_tv --barrado 1E5A33
+blender casa-nova.blend -b -P render_final.py -- --cam CAM_sal_tv --barrado 16130F --cima EAE2D4
+blender casa-nova.blend -b -P render_final.py -- --cam CAM_sal_tv --barrado ABD98F
+blender casa-nova.blend -b -P render_final.py -- --cam CAM_sal_tv --barrado 1E5A33 --linha 1.20
 ```
 
 O terceiro exemplo pinta o barrado inteiro com o verde do teste que já está na parede,
 mantendo os móveis de hoje. O quarto baixa a divisa pra 1,20 m com barrado verde-garrafa:
 a prévia dele está em `../renders/81-teste-de-tinta-exemplo.png`.
 
-Cada teste sai com a cor no nome do arquivo (`01-sala_b-b1E5A33-l1.2.png`), então
+Cada teste sai com a cor no nome do arquivo (`01-sal_tv-hoje-b1E5A33-l1.2.png`), então
 dá pra rodar vários e comparar depois.
 
 Dentro do Blender (aba Scripting) é a mesma coisa, com a cor em hexadecimal:
@@ -65,7 +72,8 @@ Dentro do Blender (aba Scripting) é a mesma coisa, com a cor em hexadecimal:
 ```python
 import bpy
 exec(bpy.data.texts['CASA_lib'].as_string(), globals())
-estudio('proposta')            # ou estudio('hoje'): troca os móveis do estúdio
+estudio('proposta')            # ou 'hoje', ou 'gravacao' (tecido verde esticado): estúdio e sala
+tinta_estudio('musgo')         # ou 'creme'
 tinta(baixo='1E5A33')          # só o barrado
 tinta(cima='EAE2D4')           # parte de cima e teto
 tinta(linha=1.20)              # altura da divisa, em metros
@@ -73,7 +81,7 @@ tinta(linha=1.20)              # altura da divisa, em metros
 
 `tinta(linha=1.56)` devolve a divisa pra altura que existe na casa.
 Pra ver a cor na hora, liga a vista renderizada (tecla Z, opção Rendered) com a câmera
-`CAM_sala_b`, que já vem ativa no arquivo.
+`CAM_sal_tv`, que já vem ativa no arquivo.
 
 ## Câmeras do estúdio
 
@@ -88,7 +96,7 @@ Pra ver a cor na hora, liga a vista renderizada (tecla Z, opção Rendered) com 
 
 | Câmera | De onde olha |
 |---|---|
-| `CAM_sala_b` | do vão da copa pra parede do fundo |
+| `CAM_sal_tv` | do vão da copa pra parede do fundo |
 | `CAM_sala_a` | da parede do fundo pra copa e pra janela |
 | `CAM_sala_c` | do outro canto do fundo pra escada |
 | `CAM_copa_a` | da sala pra copa, do ponto da sua foto |

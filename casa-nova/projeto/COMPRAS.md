@@ -2,18 +2,26 @@
 
 Preços vistos em busca no dia 29/12/2026, sem frete. Confere na página antes de fechar: eles mudam.
 
-## Estúdio (teto: R$ 600)
+## Estúdio
 
 | Item | Medida | Preço | Link |
 |---|---|---|---|
-| Estante de aço, 6 prateleiras, 30 kg por prateleira | 200 × 92 × 30 cm | R$ 209,90 | [Leroy Merlin](https://www.leroymerlin.com.br/estante-de-aco-com-6-prateleiras-200x30x90cm_1571508044) |
-| 3 caixas organizadoras Uninjet 20 L com trava | 42 × 28 × 27 cm | 3 × R$ 44,90 = R$ 134,70 | [Amazon](https://www.amazon.com.br/Caixa-Organizadora-Transparente-travas-Litros/dp/B07WVVGXW7) |
-| Tapete shaggy cinza liso, antiderrapante | 1,50 × 2,00 m | R$ 142,49 no Pix | [Amazon](https://www.amazon.com.br/Tapete-Shaggy-Antiderrapante-Cinza-Liso/dp/B0H9H9YYFB) |
-| **Subtotal** | | **R$ 487,09** | |
-| Pedestal girafa com cachimbo (só se ainda não tiver) | | R$ 52,24 | [Amazon](https://www.amazon.com.br/Pedestal-Microfone-Regul%C3%A1vel-Cachimbo-Presilha/dp/B0HJY6VWH9) |
+| Estante de aço, 6 prateleiras | 200 × 92 × 30 cm | R$ 209,90 | [Leroy Merlin](https://www.leroymerlin.com.br/estante-de-aco-com-6-prateleiras-200x30x90cm_1571508044) |
+| 3 caixas organizadoras Uninjet 20 L | 42 × 28 × 27 cm | R$ 134,70 | [Amazon](https://www.amazon.com.br/Caixa-Organizadora-Transparente-travas-Litros/dp/B07WVVGXW7) |
+| Tapete felpudo **bege** (combina com verde musgo e com sofá caramelo) | 2,00 × 1,50 m | R$ 119,90 | [Amazon](https://www.amazon.com.br/Felpudo-Antiderrapante-Decora%C3%A7%C3%A3o-Confort%C3%A1vel-Aconchegante/dp/B0FL8ZDXLJ) |
+| **Subtotal** | | **R$ 464,50** | |
+| Sofá de 2 lugares usado | até 1,50 × 0,80 m | R$ 250 a 650 nos anúncios de courino | [OLX](https://www.olx.com.br/anuncios/sofa-2-lugares-courino) |
+| Tecido chroma key verde | 3 × 5 m | a partir de R$ 198 | [Mercado Livre (busca)](https://lista.mercadolivre.com.br/tecido-verde-chroma-key) |
+| Tinta verde musgo, 3,6 L (depois) | | R$ 78,90 a 89,90 | [Mercado Livre](https://www.mercadolivre.com.br/pagina/plenitudemateriaisdeconstru) |
 
-As caixas da lista antiga (kit de R$ 78,99) saíram: elas têm 46 × 33 cm. Na estante de 30 cm
-sobram 3 cm pra fora e não cabem duas lado a lado. As de 42 × 28 cabem duas por prateleira.
+- **Sofá:** a porta do estúdio tem uns 60 cm nas fotos. Medir a porta e pedir ao vendedor largura,
+  fundo e altura. O sofá precisa passar em pé ou desmontar. Leve, com pé, porque ele sai do lugar
+  no dia de gravar.
+- **Chroma:** armário e estante saem da parede da porta e vão pro fundo, atrás dos pilares. O tecido
+  pendurado a 2,50 m desce, faz a curva e chega até a viga. Do teto (3,15) ele alcançaria só uns
+  2 m de piso. A porta fica fechada atrás dele durante a gravação.
+- **Armário no fundo:** cabe justo entre o pilar e a mesa (70 cm de armário, a mesa anda uns 3 cm).
+  Conferir com a trena.
 
 ## Cozinha
 
@@ -26,8 +34,7 @@ sobram 3 cm pra fora e não cabem duas lado a lado. As de 42 × 28 cabem duas po
 O que vai onde:
 
 - **Balcão** no lugar da estante de plástico, debaixo da janela, entre a geladeira e o armário preto:
-  panelas dentro, cafeteira em cima. Antes de comprar, medir esse vão: precisa de 95 cm livres e
-  de 88 cm do chão até o peitoril.
+  panelas dentro, cafeteira em cima. O Alceu confirmou o vão (95 cm) e a altura (88 cm) sem trena.
 - **Armário preto** (já tem): só comida. Potes nas portas de cima, sacos e latas embaixo.
 - **Aéreo** em cima da pia, com a base a uns 1,50 m, acima do filtro: pratos e copos.
 - **Estante de plástico** (já tem): área de serviço, com o material de limpeza.
@@ -37,15 +44,23 @@ pra panela e cafeteira.
 
 ## Sala
 
-Uma prateleira de vidro Tramontina de 60 × 20 cm, até 7 kg
-([Leroy Merlin](https://www.leroymerlin.com.br/prateleira-reta-em-vidro-tramontina-glass-60cm-x-20cm-tramontina_1566911900),
-R$ 110,85 no PDF de 29/12; hoje a busca não mostrou o preço). O resto espera o 3D da sala.
+| Item | Medida | Preço | Link |
+|---|---|---|---|
+| Estante de livros freijó, 5 prateleiras | 188 × 60,5 × 34 cm | R$ 185,81 | [MadeiraMadeira](https://www.madeiramadeira.com.br/estante-de-livros-5-prateleiras-livreiro-de-madeira-sala-freijo-927706644.html) |
+| Canaleta adesiva 2 m, branca (fios da TV) | | R$ 25,88 | [Mercado Livre (busca)](https://lista.mercadolivre.com.br/canaleta-para-fios) |
+| **Subtotal** | | **R$ 211,69** | |
+
+- Rack, TV, sofá, ventilador e a estante do roteador ficam. A estante de plástico da parede do fundo
+  vai pra área de serviço.
+- Tralha do rack em caixas de até 28 × 27 × 19 cm, uma por nicho. Serve caixa que ele já tem.
+- A prateleira de vidro (R$ 110,85) saiu: a estante de livros resolve.
+- Com balcão e potes da cozinha (R$ 422,81) dá R$ 634,50: R$ 34,50 acima do teto do resto da casa.
 
 ## Quem chamar
 
 | Serviço | Quem | Referência de preço |
 |---|---|---|
-| Fixar o aéreo e as prateleiras, furar azulejo, montar balcão e estante, tudo numa visita só | Marido de aluguel ou montador | R$ 150 a 250 por hora, ou R$ 50 a 160 por tarefa ([Cronoshare](https://www.cronoshare.com.br/quanto-custa/marido-aluguel)) |
+| Fixar o aéreo, as prateleiras e a barra do tecido verde, furar azulejo, montar balcão e estante, tudo numa visita só | Marido de aluguel ou montador | R$ 150 a 250 por hora, ou R$ 50 a 160 por tarefa ([Cronoshare](https://www.cronoshare.com.br/quanto-custa/marido-aluguel)) |
 | Tomada nova na mesa do estúdio, se a régua não der conta | Eletricista | pedir orçamento |
 
 - Tem um registro de água na parede da pia, no meio do azulejo. O cano passa ali dentro: avisar o

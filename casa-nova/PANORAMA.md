@@ -1,7 +1,10 @@
 # Panorama — maquete 3D da casa nova
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão 98** · **créditos gastos: 0** · atualizado 29/12/2026
+**créditos gastos: 0** · atualizado 29/12/2026
+
+**Arquivo que vale:** `blender/casa-nova.blend`. O projeto na nuvem parou na revisão 98: não tem o
+chroma, o sofá nem a sala nova.
 
 Para que serve: decidir móvel e prateleira **antes de gastar dinheiro**. Pintura vem depois.
 Regra desde 29/12: só o que ele já tem ou consegue comprar. Sem Black Nouveau em nenhum cômodo.
@@ -13,7 +16,7 @@ Tudo modelado em Blender, sem IA. O render final sai na sua RTX 3070.
 
 | Cômodo | Medidas no modelo | De onde vêm | Estado |
 |---|---|---|---|
-| **Sala** | **3,29 × 3,65**, teto inclinado de **3,71 a 2,88** | **5 fotos suas tratadas como câmera calibrada (±3%)** | bicolor com divisa a 1,56, piso de 61 cm, **escada de 4 espelhos no canto com corrimão**, janela 1,35 × 1,43 com grade losango, **porta de entrada âmbar na mesma parede**, ventilador de teto, o sofá preto e a estante que estavam lá |
+| **Sala** | **3,29 × 3,80**, teto inclinado de **3,62 a 3,00** | **trena** (29/12) no comprimento e nas duas alturas, fotos calibradas na largura | **refeita em 29/12** com o rack, a TV, o sofá, o ventilador e as estantes de verdade, nos estados `hoje` e `proposta` |
 | **Estúdio** (quarto do banheiro) | **2,88 × 5,10**, teto de **3,15** na entrada e **2,74** no fundo | **trena** na largura e na parede da porta, 6 fotos calibradas no resto (±5%) | **refeito em 29/12** com viga, pilares e os móveis de verdade, nos estados `hoje` e `proposta` |
 | **Quarto** | 3,20 × 3,40 × 2,97 (**errado**: a trena dá uns 5,97 de comprimento) | foto (±15%) | janela, ar-condicionado de janela, viga, porta do corredor |
 | **Copa** (área sala↔cozinha) | **2,05 × 2,22 × 2,97** | 2,22 e 2,97: **seu app AR** · 2,05: fotos calibradas (±3%) | janela 1,00 × 1,30 com peitoril a 0,98 e **grade de losango**, **pedra na parede oposta à janela**, **vão pra sala de 1,85 × 2,08**, passagem da cozinha de 0,80 colada na pedra, ventilador de teto, **a mesa de verdade modelada** |
@@ -47,20 +50,35 @@ a copa: `renders/78-copa-medida-certa.png` · foto × 3D: `renders/67-conferenci
 
 ---
 
-## Estúdio: hoje × proposta (29/12)
+## Estúdio (29/12)
 
-De cima: `renders/82-estudio-planta-hoje-x-proposta.jpg` · de dentro:
-`renders/83-estudio-hoje.png`, `renders/84-estudio-proposta.png`, `renders/85-estudio-proposta-da-entrada.png`
+- Dia a dia × dia de gravar, de cima: `renders/86-estudio-dia-a-dia-x-gravacao.jpg`
+- Por que os móveis saem dessa parede: `renders/87-chroma-moveis-na-parede-x-no-fundo.jpg`
+- O que a câmera vê: `renders/88-chroma-visao-da-camera.png` e `renders/89-chroma-visao-da-camera-vertical.png`
+- Por dentro: `renders/90-estudio-creme.png`, `renders/91-estudio-verde-musgo.png`,
+  `renders/92-estudio-verde-musgo-da-entrada.png`
+- Como está hoje: `renders/83-estudio-hoje.png`
 
-O que muda: o armário vai pra parede da porta com uma estante de aço do lado, as caixas do chão
-entram na estante, e a entrada fica livre pro tapete e pro canto de voz. A mesa não sai do lugar.
+O Alceu vai filmar com tecido verde de 3 × 5 m na parede da porta. Armário e estante vão pro fundo,
+atrás dos pilares. O tecido fica enrolado numa barra a 2,50 m; esticado, faz a curva e chega na viga.
+No dia de gravar o sofá, a cadeira e o tapete saem do quadro.
+
+As imagens 82, 84 e 85 (armário e estante na parede da porta) foram substituídas por estas.
+
+## Sala (29/12)
+
+- Planta hoje × proposta: `renders/93-sala-planta-hoje-x-proposta.jpg`
+- `renders/94-sala-hoje.png`, `renders/95-sala-proposta.png`, `renders/96-sala-proposta-sofa.png`
+
+O que muda: uma estante de livros na parede do fundo no lugar da estante de plástico, tralha do rack
+em caixas, fios da TV numa canaleta. O resto fica onde está. Cor da parede é a de hoje.
 
 Lista de compras com links e quem chamar: [`projeto/COMPRAS.md`](projeto/COMPRAS.md)
 
 O Black Nouveau foi arquivado ([`projeto/BLACK-NOUVEAU.md`](projeto/BLACK-NOUVEAU.md)); as imagens
 61 a 81 que mostram ele são registro.
 
-**Próximos:** sala (medidas de trena já chegaram), quarto, copa e cozinha.
+**Próximos:** quarto, copa e cozinha.
 
 ---
 
@@ -132,10 +150,10 @@ Sala e copa saíram de foto calibrada (**±3%**), o estúdio também (**±5%**).
 
 1. **Largura do vão sala ↔ copa** (hoje 1,85) — é a régua que escala a sala e a copa inteiras
 2. **Largura da copa**, da pedra até a parede da janela (hoje 2,05)
-3. **Comprimento da sala**, da parede do vão até a parede do fundo (hoje 3,65)
-4. **Altura do teto da sala** nos quatro cantos (hoje 3,71 e 2,88)
+3. ~~Comprimento e altura da sala~~: medidos na trena em 29/12
+4. **Largura da porta do estúdio** (uns 60 cm nas fotos): define o sofá que passa
 5. **Largura da janela da sala** (hoje 1,35)
-6–7. Estúdio: **o pé-direito** (3,70 na trena, 3,15 nas fotos) e a parede lateral (hoje 5,10)
+6–7. Estúdio: o Alceu decidiu não remedir
 8–9. Quarto: a parede da janela e uma perpendicular
 10. **Piso ao teto** no estúdio ou no quarto — confirma se o 2,97 da copa vale pra eles
 

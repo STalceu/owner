@@ -9,7 +9,7 @@ Na pasta onde estao este script e o casa-nova.blend:
       teste rapido (960 px, 64 amostras) so pra ver se a placa esta sendo usada
 
   blender casa-nova.blend -b -P render_final.py
-      o estudio: planta e 3 vistas de dentro, hoje e proposta (8 imagens, 3000 px)
+      o estudio: planta e 3 vistas de dentro, hoje e proposta, mais o dia de gravar (10 imagens, 3000 px)
 
   blender casa-nova.blend -b -P render_final.py -- --cam CAM_est_porta --estado proposta
       uma imagem so
@@ -17,10 +17,14 @@ Na pasta onde estao este script e o casa-nova.blend:
   blender casa-nova.blend -b -P render_final.py -- --lista tudo
       todas as cameras da casa
 
-  blender casa-nova.blend -b -P render_final.py -- --cam CAM_sala_b --barrado 1E5A33
+  blender casa-nova.blend -b -P render_final.py -- --cam CAM_sal_tv --barrado 1E5A33
       testa outra tinta no barrado da sala (cor em hexadecimal, sem o #)
 
-Opcoes: --largura 3000  --amostras 1500  --ruido 0.01  --exposicao 0.0
+  blender casa-nova.blend -b -P render_final.py -- --cam CAM_est_filma --estado gravacao
+      o tecido verde visto pela camera
+
+Opcoes: --estudio musgo (tinta do estudio)
+        --largura 3000  --amostras 1500  --ruido 0.01  --exposicao 0.0
         --falsas 0.35 (forca das luzes de preenchimento)  --agx  --exr  --cpu
         --saida PASTA (padrao: pasta render-final ao lado do .blend)
         --barrado HEX  --cima HEX  --linha 1.56   (teste de tinta na sala)
@@ -34,8 +38,8 @@ import bpy
 
 ESTUDIO = [(c, e) for c in ("CAM_est_planta", "CAM_est_porta", "CAM_est_entrada", "CAM_est_mesa")
            for e in ("hoje", "proposta")]
-SALA = [("CAM_sala_b", "atual"), ("CAM_sala_a", "atual"), ("CAM_sala_c", "atual"),
-        ("CAM_copa_a", "atual")]
+ESTUDIO += [("CAM_est_planta", "gravacao"), ("CAM_est_filma", "gravacao")]
+SALA = [(c, e) for c in ("CAM_sal_planta", "CAM_sal_tv", "CAM_sal_sofa") for e in ("hoje", "proposta")]
 SUFIXO_FALSAS = ("_reb", "_piso", "_teto", "_rebote")
 VIDROS_DE_JANELA = ("EST_vidro", "EST_vidro_marrom")
 
@@ -44,8 +48,10 @@ def ler_opcoes():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser(prog="render_final.py")
     p.add_argument("--lista", default="estudio", choices=["estudio", "sala", "tudo"])
-    p.add_argument("--cam", default=None, help="uma camera so, ex.: CAM_sala_b")
-    p.add_argument("--estado", default=None, choices=["hoje", "proposta"], help="so o estudio tem dois estados")
+    p.add_argument("--cam", default=None, help="uma camera so, ex.: CAM_sal_tv")
+    p.add_argument("--estado", default=None, choices=["hoje", "proposta", "gravacao"],
+                   help="gravacao = estudio com o tecido verde esticado")
+    p.add_argument("--estudio", default="creme", choices=["creme", "musgo"], help="tinta do estudio")
     p.add_argument("--largura", type=int, default=3000)
     p.add_argument("--amostras", type=int, default=1500)
     p.add_argument("--ruido", type=float, default=0.01)
@@ -207,19 +213,19 @@ def acertar_luzes(biblioteca, op):
 
 def montar_lista(op):
     def dois(cam):
-        return [(cam, e) for e in ("hoje", "proposta") if op.estado in (None, e)]
+        return [(cam, op.estado)] if op.estado else [(cam, "hoje"), (cam, "proposta")]
 
     if op.cam:
-        return dois(op.cam) if op.cam.startswith("CAM_est") else [(op.cam, None)]
+        return dois(op.cam) if op.cam.startswith(("CAM_est", "CAM_sal_")) else [(op.cam, None)]
     if op.lista == "estudio":
         return [j for j in ESTUDIO if op.estado in (None, j[1])]
     if op.lista == "sala":
-        return SALA
+        return [j for j in SALA if op.estado in (None, j[1])]
     lista = []
     for o in sorted(bpy.data.objects, key=lambda x: x.name):
         if o.type != "CAMERA" or o.name.startswith("CAM_foto"):
             continue
-        lista += dois(o.name) if o.name.startswith("CAM_est") else [(o.name, None)]
+        lista += dois(o.name) if o.name.startswith(("CAM_est", "CAM_sal_")) else [(o.name, None)]
     return lista
 
 
@@ -234,7 +240,9 @@ def main():
         raise SystemExit("Este script roda em cima do casa-nova.blend (falta o bloco CASA_lib).")
     biblioteca = {}
     exec(texto.as_string(), biblioteca)
-    estudio, planta = biblioteca["estudio"], biblioteca["planta"]
+    exec(bpy.data.texts["SA_build"].as_string(), biblioteca)
+    estudio, planta, planta_sala = biblioteca["estudio"], biblioteca["planta"], biblioteca["planta_sala"]
+    biblioteca["tinta_estudio"](op.estudio)
 
     placa = ligar_gpu(cena, op.cpu)
     configurar(cena, op)
@@ -254,16 +262,22 @@ def main():
         if ob is None or ob.type != "CAMERA":
             print(f"[pulei] camera {cam} nao existe")
             continue
-        if est in ("hoje", "proposta"):
+        if est:
             estudio(est)
         # cada comodo com as luzes dele: o sol do estudio nao entra nos outros
         no_estudio = cam.startswith("CAM_est")
         for o in bpy.data.objects:
             if o.type == "LIGHT":
                 o.hide_render = o.name.startswith("LGT_est") != no_estudio
-        de_cima = cam == "CAM_est_planta"
-        planta(de_cima)
-        cena.render.resolution_x = int(op.largura * 0.6) if de_cima else op.largura
+        de_cima = cam.endswith("_planta")
+        planta(cam == "CAM_est_planta")
+        planta_sala(cam == "CAM_sal_planta")
+        if no_estudio:
+            for o in bpy.data.objects:
+                if o.type == "LIGHT" and not o.name.startswith("LGT_est"):
+                    o.hide_render = True
+        estreito = 0.6 if no_estudio else 0.88
+        cena.render.resolution_x = int(op.largura * estreito) if de_cima else op.largura
         cena.render.resolution_y = op.largura if de_cima else int(round(op.largura * 2 / 3))
         testar_tinta(op)
         cena.camera = ob
