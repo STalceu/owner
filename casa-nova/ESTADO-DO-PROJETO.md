@@ -960,4 +960,7 @@ constroi_estudio({**MED, 'HE': 3.70})
 - Armário e estante foram pro fundo. Testei também com eles na parede da porta: o tecido perde 42 cm
   de profundidade e tapa o acesso aos dois.
 - Sala passou pras medidas de trena (3,80 de comprimento, teto de 3,62 a 3,00) com os móveis das fotos.
+- A pedido dele, sala proposta em verde musgo com papel de madeira na parede da TV
+  (`tinta_sala('musgo')`; `'atual'` volta a cor de hoje). Os renders da proposta têm +0,45 de exposição
+  pra compensar as paredes escuras: a sala de verdade fica mais escura que hoje.
 - Montado e salvo no Blender 5.2 local, sem passar pela nuvem.

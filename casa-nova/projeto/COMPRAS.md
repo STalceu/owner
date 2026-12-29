@@ -52,6 +52,20 @@ pra panela e cafeteira.
 
 - Rack, TV, sofá, ventilador e a estante do roteador ficam. A estante de plástico da parede do fundo
   vai pra área de serviço.
+### Tinta e papel da sala (depois)
+
+| Item | Quanto | Preço | Link |
+|---|---|---|---|
+| Papel de madeira na parede da TV, vinílico adesivo marrom, 10 m × 45 cm | 4 rolos | R$ 69,43 cada = R$ 277,72 | [Mercado Livre](https://produto.mercadolivre.com.br/MLB-3637194371-revestimento-de-parede-amadeirado-marrom-lavavel-10m-x-45cm-_JM) |
+| Tinta verde musgo, 3,6 L (uns 26 m² de parede) | 2 galões (estimativa) | R$ 78,90 a 89,90 cada | [Mercado Livre](https://www.mercadolivre.com.br/pagina/plenitudemateriaisdeconstru) |
+
+- Conta do papel: a parede tem 3,80 × 3,62 m. Cada rolo de 10 m rende 2 tiras inteiras; são 7 tiras
+  mais os pedaços em volta da porta da escada.
+- O papel da SHEIN (cor Café, R$ 20,39) é o que está no 3D. O tamanho do rolo não foi anotado:
+  conferir antes de fazer a conta com ele.
+- Papel adesivo não gruda bem em parede descascando ou úmida. Testar um pedaço antes.
+- A casa é alugada: pedir o ok do dono antes de pintar.
+
 - Tralha do rack em caixas de até 28 × 27 × 19 cm, uma por nicho. Serve caixa que ele já tem.
 - A prateleira de vidro (R$ 110,85) saiu: a estante de livros resolve.
 - Com balcão e potes da cozinha (R$ 422,81) dá R$ 634,50: R$ 34,50 acima do teto do resto da casa.

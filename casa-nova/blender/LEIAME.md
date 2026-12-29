@@ -74,6 +74,7 @@ import bpy
 exec(bpy.data.texts['CASA_lib'].as_string(), globals())
 estudio('proposta')            # ou 'hoje', ou 'gravacao' (tecido verde esticado): estúdio e sala
 tinta_estudio('musgo')         # ou 'creme'
+tinta_sala('musgo')            # verde musgo + papel de madeira na TV; 'atual' = cor de hoje
 tinta(baixo='1E5A33')          # só o barrado
 tinta(cima='EAE2D4')           # parte de cima e teto
 tinta(linha=1.20)              # altura da divisa, em metros

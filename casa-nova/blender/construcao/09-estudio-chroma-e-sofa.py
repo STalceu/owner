@@ -1,4 +1,4 @@
-# Estudio com chroma key, sofa e tapete bege, e medidas de trena da sala (29/12/2026).
+# Estudio com chroma key, sofa e tapete bege; sala nas medidas de trena, com verde musgo e papel de madeira (29/12/2026).
 # Registro: edita os blocos CASA_lib e ES_build do casa-nova.blend da revisao 98 (commit 48c42b2).
 # Depois dele roda o 10-sala-real.py e chama constroi_estudio() e constroi_sala().
 # aplica as mudancas nos textos da cena (roda igual aqui e na nuvem)
@@ -77,9 +77,43 @@ if "'gravacao'" not in s:
         v=vis.get(o.name[:3])
         if v is None: continue
         h=not (v==estado or (v=='pg' and estado in ('proposta','gravacao')) or (v=='hp' and estado in ('hoje','proposta'))); o.hide_render=h; o.hide_viewport=h
+    if 'SAL_bicolor' in D.materials: tinta_sala('atual' if estado=='hoje' else 'musgo')
     return estado
 '''+s[b:]
     s+='''
+def mat_papel_madeira(nome='SAL_papel_madeira',larg=0.30):
+    # papel vinilico 'madeira marrom', cor cafe: reguas verticais de 30 cm, veio em pe, cores medidas na foto do anuncio
+    m,nt,b=_base(nome,True); N=nt.nodes.new; K=nt.links.new
+    g=N('ShaderNodeNewGeometry'); sp=N('ShaderNodeSeparateXYZ'); K(g.outputs['Position'],sp.inputs[0])
+    def mt(op,x,y=0.0):
+        n=N('ShaderNodeMath'); n.operation=op
+        for i,v in enumerate((x,y)):
+            if isinstance(v,(int,float)): n.inputs[i].default_value=v
+            else: K(v,n.inputs[i])
+        return n.outputs[0]
+    u=mt('DIVIDE',sp.outputs['Y'],larg); reg=mt('FLOOR',u); fr=mt('FRACT',u)
+    wn=N('ShaderNodeTexWhiteNoise'); wn.noise_dimensions='1D'; K(reg,wn.inputs['W']); sorte=wn.outputs['Value']
+    def ruido(ey,ez,det,dist):
+        c=N('ShaderNodeCombineXYZ'); K(mt('ADD',mt('MULTIPLY',sp.outputs['Y'],ey),mt('MULTIPLY',sorte,37.0)),c.inputs[0]); K(mt('ADD',mt('MULTIPLY',sp.outputs['Z'],ez),mt('MULTIPLY',sorte,19.0)),c.inputs[1])
+        n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=1.0; n.inputs['Detail'].default_value=det; n.inputs['Distortion'].default_value=dist; K(c.outputs[0],n.inputs['Vector']); return n.outputs[0]
+    largo=ruido(9.0,0.55,4.0,1.1); fino=ruido(150.0,3.2,6.0,0.3)
+    t=mt('ADD',mt('ADD',mt('MULTIPLY',largo,0.62),mt('MULTIPLY',fino,0.38)),mt('MULTIPLY',mt('SUBTRACT',sorte,0.5),0.22))
+    rp=N('ShaderNodeValToRGB'); e=rp.color_ramp.elements; e[0].position=0.34; e[0].color=(0.054,0.027,0.019,1); e[1].position=0.70; e[1].color=(0.202,0.117,0.080,1)
+    x=e.new(0.52); x.color=(0.109,0.061,0.044,1); K(t,rp.inputs[0])
+    junta=mt('LESS_THAN',mt('MINIMUM',fr,mt('SUBTRACT',1.0,fr)),0.0055)
+    mx=N('ShaderNodeMix'); mx.data_type='RGBA'; K(mt('MULTIPLY',junta,0.65),mx.inputs[0]); K(rp.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(0.022,0.011,0.008,1); K(mx.outputs[2],b.inputs['Base Color'])
+    mr=N('ShaderNodeMapRange'); mr.inputs['To Min'].default_value=0.40; mr.inputs['To Max'].default_value=0.56; K(fino,mr.inputs[0]); K(mr.outputs[0],b.inputs['Roughness'])
+    bp=N('ShaderNodeBump'); bp.inputs['Strength'].default_value=0.12; bp.inputs['Distance'].default_value=0.002; K(fino,bp.inputs['Height']); K(bp.outputs[0],b.inputs['Normal'])
+    m.diffuse_color=(0.109,0.061,0.044,1); m.use_fake_user=True; return m
+def tinta_sala(modo='musgo'):
+    # atual = bicolor de hoje; musgo = verde musgo nas paredes e papel de madeira na parede da TV
+    m=D.materials['SAL_bicolor']; bc=m.node_tree.nodes['BICOLOR']
+    if 'cima' not in m: m['cima']=list(bc.inputs[7].default_value)
+    verde=(0.098,0.118,0.044,1); at=modo=='atual'
+    bc.inputs[6].default_value=(0.53,0.215,0.14,1) if at else verde; bc.inputs[7].default_value=tuple(m['cima']) if at else verde
+    pp=D.materials.get('SAL_papel_madeira') or mat_papel_madeira()
+    D.objects['SAL_p_esc'].material_slots[0].material=m if at else pp
+    return modo
 def tecido_chroma(nome,x0,x1,y0,ztopo,comp,ymax,m,col,raio=0.32,seed=5):
     # pano de fundo infinito: desce da barra, faz a curva e corre no piso. comp = comprimento total do pano
     nx,ny=90,240; vs=[]; fs=[]; lv=ztopo-raio; la=math.pi/2*raio

@@ -71,7 +71,9 @@ As imagens 82, 84 e 85 (armário e estante na parede da porta) foram substituíd
 - `renders/94-sala-hoje.png`, `renders/95-sala-proposta.png`, `renders/96-sala-proposta-sofa.png`
 
 O que muda: uma estante de livros na parede do fundo no lugar da estante de plástico, tralha do rack
-em caixas, fios da TV numa canaleta. O resto fica onde está. Cor da parede é a de hoje.
+em caixas, fios da TV numa canaleta. O resto fica onde está. Na proposta as paredes são verde musgo e
+a da TV leva papel de madeira (o da SHEIN, cor Café, que ele já tinha escolhido); teto claro.
+Vista da copa: `renders/97-sala-proposta-vista-da-copa.png`
 
 Lista de compras com links e quem chamar: [`projeto/COMPRAS.md`](projeto/COMPRAS.md)
 
