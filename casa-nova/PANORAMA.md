@@ -80,7 +80,17 @@ Lista de compras com links e quem chamar: [`projeto/COMPRAS.md`](projeto/COMPRAS
 O Black Nouveau foi arquivado ([`projeto/BLACK-NOUVEAU.md`](projeto/BLACK-NOUVEAU.md)); as imagens
 61 a 81 que mostram ele são registro.
 
-**Próximos:** quarto, copa e cozinha.
+## Cozinha (29/12)
+
+- Planta hoje × proposta: `renders/98-cozinha-planta-hoje-x-proposta.jpg`
+- `renders/99-cozinha-pia-hoje.png`, `renders/100-cozinha-pia-proposta.png`,
+  `renders/101-cozinha-janela-hoje.png`, `renders/102-cozinha-janela-proposta.png`
+
+3,50 × 3,05 × 2,45 m, lidos nas 4 fotos com a passagem de 0,80 m como régua (±6%), sem trena.
+Balcão com fruteira no lugar da estante de plástico, aéreo de 80 cm em cima da cuba (o registro de
+água não deixa passar disso), mantimento em pote no nicho do armário preto.
+
+**Próximos:** quarto e copa.
 
 ---
 

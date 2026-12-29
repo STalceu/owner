@@ -40,6 +40,7 @@ ESTUDIO = [(c, e) for c in ("CAM_est_planta", "CAM_est_porta", "CAM_est_entrada"
            for e in ("hoje", "proposta")]
 ESTUDIO += [("CAM_est_planta", "gravacao"), ("CAM_est_filma", "gravacao")]
 SALA = [(c, e) for c in ("CAM_sal_planta", "CAM_sal_tv", "CAM_sal_sofa") for e in ("hoje", "proposta")]
+COZINHA = [(c, e) for c in ("CAM_coz_planta", "CAM_coz_pia", "CAM_coz_janela") for e in ("hoje", "proposta")]
 SUFIXO_FALSAS = ("_reb", "_piso", "_teto", "_rebote")
 VIDROS_DE_JANELA = ("EST_vidro", "EST_vidro_marrom")
 
@@ -47,7 +48,7 @@ VIDROS_DE_JANELA = ("EST_vidro", "EST_vidro_marrom")
 def ler_opcoes():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser(prog="render_final.py")
-    p.add_argument("--lista", default="estudio", choices=["estudio", "sala", "tudo"])
+    p.add_argument("--lista", default="estudio", choices=["estudio", "sala", "cozinha", "tudo"])
     p.add_argument("--cam", default=None, help="uma camera so, ex.: CAM_sal_tv")
     p.add_argument("--estado", default=None, choices=["hoje", "proposta", "gravacao"],
                    help="gravacao = estudio com o tecido verde esticado")
@@ -216,16 +217,18 @@ def montar_lista(op):
         return [(cam, op.estado)] if op.estado else [(cam, "hoje"), (cam, "proposta")]
 
     if op.cam:
-        return dois(op.cam) if op.cam.startswith(("CAM_est", "CAM_sal_")) else [(op.cam, None)]
+        return dois(op.cam) if op.cam.startswith(("CAM_est", "CAM_sal_", "CAM_coz_")) else [(op.cam, None)]
     if op.lista == "estudio":
         return [j for j in ESTUDIO if op.estado in (None, j[1])]
     if op.lista == "sala":
         return [j for j in SALA if op.estado in (None, j[1])]
+    if op.lista == "cozinha":
+        return [j for j in COZINHA if op.estado in (None, j[1])]
     lista = []
     for o in sorted(bpy.data.objects, key=lambda x: x.name):
         if o.type != "CAMERA" or o.name.startswith("CAM_foto"):
             continue
-        lista += dois(o.name) if o.name.startswith(("CAM_est", "CAM_sal_")) else [(o.name, None)]
+        lista += dois(o.name) if o.name.startswith(("CAM_est", "CAM_sal_", "CAM_coz_")) else [(o.name, None)]
     return lista
 
 
@@ -241,6 +244,7 @@ def main():
     biblioteca = {}
     exec(texto.as_string(), biblioteca)
     exec(bpy.data.texts["SA_build"].as_string(), biblioteca)
+    exec(bpy.data.texts["CZ_build"].as_string(), biblioteca)
     estudio, planta, planta_sala = biblioteca["estudio"], biblioteca["planta"], biblioteca["planta_sala"]
     biblioteca["tinta_estudio"](op.estudio)
 
@@ -272,11 +276,19 @@ def main():
         de_cima = cam.endswith("_planta")
         planta(cam == "CAM_est_planta")
         planta_sala(cam == "CAM_sal_planta")
+        if cam.startswith("CAM_coz_"):
+            biblioteca["so_luz"](biblioteca["LUZ_COZ"])
+            biblioteca["planta_coz"](cam == "CAM_coz_planta")
+        else:
+            biblioteca["planta_coz"](False)
+            for o in bpy.data.objects:
+                if o.name.startswith("LGT_czs_"):
+                    o.hide_render = True
         if no_estudio:
             for o in bpy.data.objects:
                 if o.type == "LIGHT" and not o.name.startswith("LGT_est"):
                     o.hide_render = True
-        estreito = 0.6 if no_estudio else 0.88
+        estreito = 0.6 if no_estudio else (1.07 if cam.startswith("CAM_coz_") else 0.88)
         cena.render.resolution_x = int(op.largura * estreito) if de_cima else op.largura
         cena.render.resolution_y = op.largura if de_cima else int(round(op.largura * 2 / 3))
         testar_tinta(op)

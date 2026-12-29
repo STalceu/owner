@@ -72,7 +72,7 @@ if "'gravacao'" not in s:
     s=s[:a]+'''def estudio(estado='proposta'):
     # hoje | proposta (dia a dia) | gravacao (tecido verde esticado)
     # EH_/SH_ so hoje; EP_/SP_ proposta e gravacao; EQ_ so dia a dia; EG_ so gravacao; EN_ some na gravacao
-    vis={'EN_':'hp','EH_':'hoje','SH_':'hoje','EP_':'pg','SP_':'pg','EQ_':'proposta','EG_':'gravacao'}
+    vis={'EN_':'hp','EH_':'hoje','SH_':'hoje','EP_':'pg','SP_':'pg','CH_':'hoje','CP_':'pg','EQ_':'proposta','EG_':'gravacao'}
     for o in D.objects:
         v=vis.get(o.name[:3])
         if v is None: continue

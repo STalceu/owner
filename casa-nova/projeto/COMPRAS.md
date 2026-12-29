@@ -29,14 +29,16 @@ Preços vistos em busca no dia 29/12/2026, sem frete. Confere na página antes d
 |---|---|---|---|---|
 | 1 | Balcão com fruteira, 2 portas, 40 kg distribuídos | 90 × 34,8 × 87,4 cm | R$ 323,91 no Pix | [Extra](https://www.extra.com.br/balcao-para-forno-com-fruteira-2-portas-90-cm-armoveis/p/1582186535) |
 | 2 | Kit 10 potes herméticos Electrolux | | R$ 98,90 no Pix | [Magalu (busca)](https://www.magazineluiza.com.br/busca/conjunto+com+10+potes) |
-| 3 | Armário aéreo de aço Itatiaia, 3 portas | 120 × 30 × 55 cm | R$ 360,99 no Pix | [Amazon](https://www.amazon.com.br/Arm%C3%A1rio-Portas-Premium-Itatiaia-IP3-120/dp/B07937JRQD) |
+| 3 | Armário aéreo de 2 portas, branco (Pérola, Yescasa) | 80 cm de largura | R$ 269,98 | [MadeiraMadeira](https://www.madeiramadeira.com.br/-959810.html) |
+| **Total** | | | **R$ 692,79** | |
 
 O que vai onde:
 
 - **Balcão** no lugar da estante de plástico, debaixo da janela, entre a geladeira e o armário preto:
   panelas dentro, cafeteira em cima. O Alceu confirmou o vão (95 cm) e a altura (88 cm) sem trena.
 - **Armário preto** (já tem): só comida. Potes nas portas de cima, sacos e latas embaixo.
-- **Aéreo** em cima da pia, com a base a uns 1,50 m, acima do filtro: pratos e copos.
+- **Aéreo** em cima da cuba, entre a passagem e o registro de água, base a uns 1,45 m: pratos e copos.
+  Largura máxima de uns 85 cm: o de 1,20 m taparia o registro.
 - **Estante de plástico** (já tem): área de serviço, com o material de limpeza.
 
 Descartado: balcão branco da MadeiraMadeira de R$ 319,98. O anúncio diz que suporta 10 kg, pouco

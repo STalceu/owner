@@ -7,7 +7,7 @@ CPU. A imagem final sai aqui.
 
 | Arquivo | O que é |
 |---|---|
-| `casa-nova.blend` | a casa inteira (1549 objetos), estúdio e sala nas medidas reais, salva no **Blender 5.2** |
+| `casa-nova.blend` | a casa inteira (estúdio, sala e cozinha com as coisas de verdade), salva no **Blender 5.2** |
 | `render_final.py` | liga o Cycles na GPU e renderiza o estúdio (hoje, proposta e dia de gravar) e a sala (hoje e proposta) |
 | `construcao/` | os scripts que montaram a sala, a copa e o estúdio (registro, não precisa rodar) |
 
@@ -41,9 +41,10 @@ Não rodei na sua placa, então não sei o tempo; o teste do passo 1 dá a medid
 Se `blender` não for reconhecido no terminal, usa o caminho completo, por exemplo
 `"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"`.
 
-**3. A sala** (6 imagens) e **o estúdio em verde musgo**:
+**3. A sala** (6 imagens), **a cozinha** (6 imagens) e **o estúdio em verde musgo**:
 
 ```
+blender casa-nova.blend -b -P render_final.py -- --lista cozinha
 blender casa-nova.blend -b -P render_final.py -- --lista sala
 blender casa-nova.blend -b -P render_final.py -- --estado proposta --estudio musgo
 ```
