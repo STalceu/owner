@@ -164,3 +164,38 @@ Tratei cinco fotos suas como câmera calibrada (pontos de fuga, régua do vão, 
 
 A planta cotada com todos os números está em
 [`MEDICAO-SALA-COPA.md`](MEDICAO-SALA-COPA.md).
+
+---
+
+## Atualização 29/12/2026 — estúdio pelas fotos e pela trena, sala pela trena
+
+**Estúdio** (régua: ladrilho de 36 cm do piso, conferido com a trena; esqueleto projetado em cima das fotos)
+
+| Medida | Valor | Fonte |
+|---|---|---|
+| Largura (parede da janela do fundo) | **2,88** | trena: 2,85 a 2,90 |
+| Parede da porta, trecho livre | **2,15 a 2,20** | trena |
+| Comprimento | **5,10** | foto (±5%). Estimativa do Alceu: 4,90 |
+| Porta até a viga | 2,75 | foto |
+| Pilares: comprimento · saliência | 0,28 · 0,20 (esq.) e 0,25 (dir.) | foto |
+| Fundo da viga ao chão | 2,40 | foto |
+| Pé-direito na entrada | 3,15 | foto. **O Alceu mediu 3,70, não bate, ver abaixo** |
+| Pé-direito no fundo | 2,74 | foto |
+| Janela do fundo | 1,18 × 1,32, peitoril 1,12 | foto |
+| Janela lateral | 1,00 × 1,30, peitoril 1,36 | foto |
+| Porta de entrada · porta do banheiro | 0,60 × 2,10 · 0,62 × 1,84 | foto |
+
+🔴 **Pé-direito do estúdio: remedir.** Com 3,70 a linha do teto sai do quadro nas fotos em que
+o canto do teto aparece; com 3,15 ela cai em cima do canto. Nenhum móvel depende disso.
+
+**Sala** (trena do Alceu)
+
+| Medida | Trena | No modelo |
+|---|---|---|
+| Parede da TV | 2,95 + 0,85 da porta da escada = **3,80** | 3,65 |
+| Parede à esquerda da TV | **3,30** | 3,29 |
+| Teto, lado da TV | **3,62** | 3,71 |
+| Teto, lado da porta e da janela | **3,00** | 2,88 |
+
+**Quarto** (trena do Alceu): parede lateral **0,87 maior** que a lateral do estúdio, o que dá
+uns 5,97 com o estúdio em 5,10. O modelo ainda tem 3,40 e vai ser refeito.

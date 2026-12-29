@@ -1,9 +1,10 @@
 # Panorama — maquete 3D da casa nova
 
 **Projeto na nuvem:** https://higgsfield.ai/3d-jutsu/00e66087-8f1b-4b29-b66b-0c88cb864ae3
-**Revisão 92** · **créditos gastos: 0** · atualizado 09/12/2026
+**Revisão 98** · **créditos gastos: 0** · atualizado 29/12/2026
 
-Para que serve: testar cor de parede, papel de parede e móvel **antes de gastar dinheiro**.
+Para que serve: decidir móvel e prateleira **antes de gastar dinheiro**. Pintura vem depois.
+Regra desde 29/12: só o que ele já tem ou consegue comprar. Sem Black Nouveau em nenhum cômodo.
 Tudo modelado em Blender, sem IA. O render final sai na sua RTX 3070.
 
 ---
@@ -13,8 +14,8 @@ Tudo modelado em Blender, sem IA. O render final sai na sua RTX 3070.
 | Cômodo | Medidas no modelo | De onde vêm | Estado |
 |---|---|---|---|
 | **Sala** | **3,29 × 3,65**, teto inclinado de **3,71 a 2,88** | **5 fotos suas tratadas como câmera calibrada (±3%)** | bicolor com divisa a 1,56, piso de 61 cm, **escada de 4 espelhos no canto com corrimão**, janela 1,35 × 1,43 com grade losango, **porta de entrada âmbar na mesma parede**, ventilador de teto, o sofá preto e a estante que estavam lá |
-| **Estúdio** (quarto do banheiro) | 3,40 × 3,60 × 2,97 | foto (±15%) | janela com grade vertical, vão de ar-condicionado com moldura de madeira, porta do banheiro |
-| **Quarto** | 3,20 × 3,40 × 2,97 | foto (±15%) | janela, ar-condicionado de janela, viga, porta do corredor |
+| **Estúdio** (quarto do banheiro) | **2,88 × 5,10**, teto de **3,15** na entrada e **2,74** no fundo | **trena** na largura e na parede da porta, 6 fotos calibradas no resto (±5%) | **refeito em 29/12** com viga, pilares e os móveis de verdade, nos estados `hoje` e `proposta` |
+| **Quarto** | 3,20 × 3,40 × 2,97 (**errado**: a trena dá uns 5,97 de comprimento) | foto (±15%) | janela, ar-condicionado de janela, viga, porta do corredor |
 | **Copa** (área sala↔cozinha) | **2,05 × 2,22 × 2,97** | 2,22 e 2,97: **seu app AR** · 2,05: fotos calibradas (±3%) | janela 1,00 × 1,30 com peitoril a 0,98 e **grade de losango**, **pedra na parede oposta à janela**, **vão pra sala de 1,85 × 2,08**, passagem da cozinha de 0,80 colada na pedra, ventilador de teto, **a mesa de verdade modelada** |
 
 O pé-direito de **2,97 m** é a sua medida da copa, levada para o estúdio e o quarto.
@@ -46,25 +47,20 @@ a copa: `renders/78-copa-medida-certa.png` · foto × 3D: `renders/67-conferenci
 
 ---
 
-## Black Nouveau — o projeto de interiores
+## Estúdio: hoje × proposta (29/12)
 
-Os três cômodos estão vestidos. Art Nouveau com a paleta invertida: preto fosco embaixo,
-claro em cima, friso de latão na divisa, vitral âmbar e verde-garrafa, veludo verde e ébano.
-Tudo reversível — é casa alugada, não tem obra.
+De cima: `renders/82-estudio-planta-hoje-x-proposta.jpg` · de dentro:
+`renders/83-estudio-hoje.png`, `renders/84-estudio-proposta.png`, `renders/85-estudio-proposta-da-entrada.png`
 
-| Cômodo | Dose | Render |
-|---|---|---|
-| **Estúdio** | preto nas 4 paredes até 2,10 | `renders/61-estudio-black-nouveau.png` |
-| **Sala** | preto **só onde hoje é terracota** (até 1,56), o creme fica, friso de latão em cima da divisa que já existe, corrimão envelopado em latão | `renders/72-sala-black-nouveau.png` · antes e depois, três ângulos: `renders/77-sala-antes-depois.png`, `renders/79-sala-antes-depois-para-a-copa.png`, `renders/80-sala-antes-depois-escada.png` |
-| **Quarto** | preto **só** na parede da cabeceira | `renders/63-quarto-black-nouveau.png` |
+O que muda: o armário vai pra parede da porta com uma estante de aço do lado, as caixas do chão
+entram na estante, e a entrada fica livre pro tapete e pro canto de voz. A mesa não sai do lugar.
 
-Projeto executável com orçamento: **`projeto/BLACK-NOUVEAU.md`**
-Casa inteira: R$ 1.995 – 3.245 no mínimo, R$ 5.690 – 13.625 completo, mais R$ 470 – 770 pra
-repintar na saída.
+Lista de compras com links e quem chamar: [`projeto/COMPRAS.md`](projeto/COMPRAS.md)
 
-A sala ficou mais barata porque é menor do que eu achava e porque o creme de cima não
-precisa de tinta. No modelo a sala troca de estado com um comando (`estado('atual')` /
-`estado('nouveau')`), então o antes e o depois saem sempre da mesma câmera.
+O Black Nouveau foi arquivado ([`projeto/BLACK-NOUVEAU.md`](projeto/BLACK-NOUVEAU.md)); as imagens
+61 a 81 que mostram ele são registro.
+
+**Próximos:** sala (medidas de trena já chegaram), quarto, copa e cozinha.
 
 ---
 
@@ -131,15 +127,15 @@ Refeito em 09/12 com a copa de 2,05 m de largura (antes eu contava 2,22):
 
 ## 🔴 O que falta pra isso virar medida de verdade
 
-Sala e copa saíram de foto calibrada (**±3%**). Estúdio e quarto ainda são **estimativa
-de foto, ±15%**. Em ordem de importância:
+Sala e copa saíram de foto calibrada (**±3%**), o estúdio também (**±5%**). O quarto ainda é
+**estimativa de foto, ±15%**. Em ordem de importância:
 
 1. **Largura do vão sala ↔ copa** (hoje 1,85) — é a régua que escala a sala e a copa inteiras
 2. **Largura da copa**, da pedra até a parede da janela (hoje 2,05)
 3. **Comprimento da sala**, da parede do vão até a parede do fundo (hoje 3,65)
 4. **Altura do teto da sala** nos quatro cantos (hoje 3,71 e 2,88)
 5. **Largura da janela da sala** (hoje 1,35)
-6–7. Estúdio: a parede da janela e uma perpendicular
+6–7. Estúdio: **o pé-direito** (3,70 na trena, 3,15 nas fotos) e a parede lateral (hoje 5,10)
 8–9. Quarto: a parede da janela e uma perpendicular
 10. **Piso ao teto** no estúdio ou no quarto — confirma se o 2,97 da copa vale pra eles
 
@@ -177,7 +173,8 @@ Detalhes em [`levantamento/FICHA-DE-MEDIDAS.md`](levantamento/FICHA-DE-MEDIDAS.m
 | `levantamento/A-CASA.md` | o levantamento cômodo a cômodo da casa inteira |
 | `levantamento/MEDICAO-SALA-COPA.md` | **a medição da sala e da copa pelas fotos, com a planta cotada** |
 | `levantamento/FICHA-DE-MEDIDAS.md` | o que medir com a trena |
-| `projeto/BLACK-NOUVEAU.md` | o projeto de interiores executável, com orçamento por cômodo |
+| `projeto/COMPRAS.md` | **o que comprar, com link e preço, e quem chamar** |
+| `projeto/BLACK-NOUVEAU.md` | arquivado |
 | `blender/` | o kit pro render final na sua RTX 3070, com teste de tinta por linha de comando (exemplo: `renders/81-teste-de-tinta-exemplo.png`) |
 | `levantamento/DOSSIE-FOTOS.md` | leitura das 16 fotos |
 | `levantamento/DOSSIE-VIDEOS.md` | leitura dos vídeos |

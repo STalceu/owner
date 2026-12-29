@@ -1,5 +1,9 @@
 # Black Nouveau — projeto executável
 
+> **Arquivado em 29/12/2026.** O Alceu tirou o Black Nouveau da casa inteira: agora é casa
+> funcional, com o que ele tem e o que dá pra comprar. A cena vestida continua na revisão 92
+> da nuvem e no commit `a5d9f2e`. O que vale hoje está em [`COMPRAS.md`](COMPRAS.md).
+
 **Casa alugada. Sem obra. Três cômodos: estúdio → sala → quarto.**
 O que fica: a mesa e as 4 cadeiras de mogno, a parede de pedra da copa, o piso creme polido.
 

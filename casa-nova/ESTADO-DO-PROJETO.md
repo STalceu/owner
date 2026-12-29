@@ -920,3 +920,35 @@ tinta(linha=1.56)        # volta pra divisa que existe na casa
 - A cozinha ao fundo é esquemática.
 - O teste de tinta verde foi modelado só no trecho que aparece na foto de 05/12.
 - Orientação solar: o ângulo do sol ainda é escolha estética.
+
+---
+
+## 29/12/2026 — estúdio refeito, Black Nouveau fora (revisões 93 a 98)
+
+O Alceu mudou a direção: nada de decoração agora, a casa inteira só com o que ele tem ou
+consegue comprar, construída em cima das fotos reais. O estúdio veio primeiro.
+
+- **Geometria nova.** A antiga (3,40 × 3,60, teto reto) estava errada. As fotos mostram dois
+  trechos separados por viga e pilares: 2,88 × 5,10. Régua: o ladrilho de 36 cm a 45°, aferido
+  com as duas medidas de trena. Números e fontes em `levantamento/FICHA-DE-MEDIDAS.md`.
+- **Dois estados**, na `CASA_lib`: `estudio('hoje')` e `estudio('proposta')`. Prefixo `ES_` =
+  sempre, `EH_` = só hoje, `EP_` = só proposta. `planta(True)` tira teto e viga pra ver de cima.
+  `so_luz('LGT_est')` deixa acesas só as luzes do estúdio.
+- **Paramétrico.** O bloco de texto `ES_build` tem a tabela `MED` no topo. Pra corrigir uma medida:
+
+```python
+exec(bpy.data.texts['CASA_lib'].as_string(), globals())
+exec(bpy.data.texts['ES_build'].as_string(), globals())
+constroi_estudio({**MED, 'HE': 3.70})
+```
+
+- **Black Nouveau removido** da casa inteira: 226 objetos. Volta pela revisão 92 ou pelo commit
+  `a5d9f2e`. O barrado da sala voltou pro terracota.
+
+### Em aberto
+
+- 🔴 **Pé-direito do estúdio**: ele mediu 3,70, as fotos dão 3,15. Ficou 3,15.
+- 🔴 **Quarto**: a lateral é 0,87 maior que a do estúdio; o modelo tem 3,40. Refazer.
+- Sala: ajustar pra 3,80 × 3,30 e teto 3,62 → 3,00, e trocar os móveis pelos das fotos novas.
+- Cozinha: 4 fotos recebidas, ainda esquemática no modelo.
+- Mesa, armário e as prateleiras que ele já tem: tamanho estimado, não medido.
